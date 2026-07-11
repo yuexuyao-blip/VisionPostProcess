@@ -1,0 +1,71 @@
+{
+  "image": "test_product_2.jpg",
+  "detections": [
+    {
+      "bbox": [
+        1360,
+        570,
+        1450,
+        610
+      ],
+      "confidence": 0.745,
+      "class_id": 2,
+      "class_name": "crack"
+    },
+    {
+      "bbox": [
+        714,
+        630,
+        767,
+        652
+      ],
+      "confidence": 0.706,
+      "class_id": 1,
+      "class_name": "stain"
+    },
+    {
+      "bbox": [
+        843,
+        791,
+        902,
+        848
+      ],
+      "confidence": 0.7,
+      "class_id": 0,
+      "class_name": "scratch"
+    },
+    {
+      "bbox": [
+        660,
+        759,
+        747,
+        800
+      ],
+      "confidence": 0.702,
+      "class_id": 0,
+      "class_name": "scratch"
+    },
+    {
+      "bbox": [
+        1060,
+        774,
+        1148,
+        821
+      ],
+      "confidence": 0.982,
+      "class_id": 2,
+      "class_name": "crack"
+    },
+    {
+      "bbox": [
+        689,
+        745,
+        765,
+        767
+      ],
+      "confidence": 0.949,
+      "class_id": 2,
+      "class_name": "crack"
+    }
+  ]
+}

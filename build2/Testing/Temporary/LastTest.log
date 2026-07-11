@@ -1,0 +1,133 @@
+Start testing: Jul 11 08:48 CST
+----------------------------------------------------------
+1/4 Testing: test_detection
+1/4 Test: test_detection
+Command: "/Users/yuekuoming/code/VisionPostProcess/build2/tests/test_detection"
+Directory: /Users/yuekuoming/code/VisionPostProcess/build2/tests
+"test_detection" start time: Jul 11 08:48 CST
+Output:
+----------------------------------------------------------
+[PASS] testFromYOLO
+[PASS] testFromCOCO
+[PASS] testChaining
+[PASS] testFilterByConfidence
+[PASS] testFilterByClass
+[PASS] testSortByConfidence
+[PASS] testGetters
+[PASS] testEmpty
+[PASS] testClipToImage
+[PASS] testIndexOperator
+[08:48:40.549] ERROR fromYOLO: boxes大小不是4的倍数: 3
+[PASS] testEmptyInput
+
+All Detection tests passed!
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"test_detection" end time: Jul 11 08:48 CST
+"test_detection" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/4 Testing: test_annotator
+2/4 Test: test_annotator
+Command: "/Users/yuekuoming/code/VisionPostProcess/build2/tests/test_annotator"
+Directory: /Users/yuekuoming/code/VisionPostProcess/build2/tests
+"test_annotator" start time: Jul 11 08:48 CST
+Output:
+----------------------------------------------------------
+[08:48:40.566] WARN  fromHex: 无效的颜色值: invalid
+[PASS] testColorPalette
+[PASS] testBoxAnnotator
+[08:48:40.567] WARN  BoxAnnotator: 输入图像为空
+[PASS] testEmptyScene
+[PASS] testEmptyDetections
+[PASS] testBoxOutOfImage
+[PASS] testLabelAnnotator
+[PASS] testMaskAnnotator
+[PASS] testRoundBoxAnnotator
+[PASS] testBlurAnnotator
+[PASS] testTraceAnnotator
+[PASS] testPixelateAnnotator
+[PASS] testHeatMapAnnotator
+[PASS] testIAnnotatorInterface
+
+All Annotator tests passed!
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"test_annotator" end time: Jul 11 08:48 CST
+"test_annotator" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/4 Testing: test_counter
+3/4 Test: test_counter
+Command: "/Users/yuekuoming/code/VisionPostProcess/build2/tests/test_counter"
+Directory: /Users/yuekuoming/code/VisionPostProcess/build2/tests
+"test_counter" start time: Jul 11 08:48 CST
+Output:
+----------------------------------------------------------
+[08:48:40.587] INFO  LineZone创建: (100,200) -> (300,200)
+[PASS] testLineZoneCrossing
+[08:48:40.587] INFO  LineZone创建: (100,200) -> (300,200)
+[PASS] testLineZoneNoCrossing
+[08:48:40.587] INFO  LineZone创建: (100,200) -> (300,200)
+[PASS] testLineZoneAnnotate
+[08:48:40.588] INFO  PolygonZone创建: 3 个顶点
+[PASS] testPolygonZoneInside
+[08:48:40.588] INFO  PolygonZone创建: 4 个顶点
+[PASS] testPolygonZoneEmpty
+[08:48:40.588] INFO  PolygonZone创建: 4 个顶点
+[08:48:40.588] INFO  添加区域: Zone1
+[08:48:40.588] INFO  PolygonZone创建: 4 个顶点
+[08:48:40.588] INFO  添加区域: Zone2
+[08:48:40.588] INFO  清除所有区域
+[PASS] testZoneManager
+[08:48:40.588] INFO  LineZone创建: (0,100) -> (200,100)
+[08:48:40.588] INFO  PolygonZone创建: 4 个顶点
+[08:48:40.589] ERROR PolygonZone::annotate异常: OpenCV(4.1.0) /Users/yuekuoming/opencv-4.1.0/modules/core/src/matrix_wrap.cpp:50: error: (-215:Assertion failed) i < 0 in function 'getMat_'
+
+[PASS] testICounterInterface
+
+All Counter tests passed!
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"test_counter" end time: Jul 11 08:48 CST
+"test_counter" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/4 Testing: test_tracker
+4/4 Test: test_tracker
+Command: "/Users/yuekuoming/code/VisionPostProcess/build2/tests/test_tracker"
+Directory: /Users/yuekuoming/code/VisionPostProcess/build2/tests
+"test_tracker" start time: Jul 11 08:48 CST
+Output:
+----------------------------------------------------------
+[08:48:40.603] INFO  IoUTracker初始化: threshold=0.500000 max_lost=30
+[PASS] testSingleTracking
+[08:48:40.604] INFO  IoUTracker初始化: threshold=0.300000 max_lost=30
+[PASS] testMultipleTracking
+[08:48:40.604] INFO  IoUTracker初始化: threshold=0.500000 max_lost=30
+[PASS] testNewTrackCreation
+[08:48:40.604] INFO  IoUTracker初始化: threshold=0.500000 max_lost=3
+[PASS] testLostTrackCleanup
+[08:48:40.604] INFO  IoUTracker初始化: threshold=0.500000 max_lost=30
+[PASS] testIoUCalculation
+[08:48:40.604] INFO  IoUTracker初始化: threshold=0.500000 max_lost=30
+[PASS] testEmptyDetections
+[08:48:40.604] INFO  IoUTracker初始化: threshold=0.300000 max_lost=30
+[PASS] testITrackerInterface
+
+All Tracker tests passed!
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"test_tracker" end time: Jul 11 08:48 CST
+"test_tracker" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Jul 11 08:48 CST

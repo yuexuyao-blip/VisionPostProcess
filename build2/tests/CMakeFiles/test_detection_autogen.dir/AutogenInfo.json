@@ -1,0 +1,82 @@
+{
+	"BUILD_DIR" : "/Users/yuekuoming/code/VisionPostProcess/build2/tests/test_detection_autogen",
+	"CMAKE_BINARY_DIR" : "/Users/yuekuoming/code/VisionPostProcess/build2",
+	"CMAKE_CURRENT_BINARY_DIR" : "/Users/yuekuoming/code/VisionPostProcess/build2/tests",
+	"CMAKE_CURRENT_SOURCE_DIR" : "/Users/yuekuoming/code/VisionPostProcess/tests",
+	"CMAKE_EXECUTABLE" : "/Applications/CMake.app/Contents/bin/cmake",
+	"CMAKE_LIST_FILES" : 
+	[
+		"/Users/yuekuoming/code/VisionPostProcess/tests/CMakeLists.txt",
+		"/opt/homebrew/opt/opencv/lib/cmake/opencv4/OpenCVConfig-version.cmake",
+		"/opt/homebrew/opt/opencv/lib/cmake/opencv4/OpenCVConfig.cmake",
+		"/Applications/CMake.app/Contents/share/cmake-3.31/Modules/FindPackageHandleStandardArgs.cmake",
+		"/Applications/CMake.app/Contents/share/cmake-3.31/Modules/FindPackageMessage.cmake"
+	],
+	"CMAKE_SOURCE_DIR" : "/Users/yuekuoming/code/VisionPostProcess",
+	"CROSS_CONFIG" : false,
+	"DEP_FILE" : "/Users/yuekuoming/code/VisionPostProcess/build2/tests/test_detection_autogen/deps",
+	"DEP_FILE_RULE_NAME" : "test_detection_autogen/timestamp",
+	"HEADERS" : [],
+	"HEADER_EXTENSIONS" : [ "h", "hh", "h++", "hm", "hpp", "hxx", "in", "txx" ],
+	"INCLUDE_DIR" : "/Users/yuekuoming/code/VisionPostProcess/build2/tests/test_detection_autogen/include",
+	"MOC_COMPILATION_FILE" : "/Users/yuekuoming/code/VisionPostProcess/build2/tests/test_detection_autogen/mocs_compilation.cpp",
+	"MOC_DEFINITIONS" : [],
+	"MOC_DEPEND_FILTERS" : 
+	[
+		[
+			"Q_PLUGIN_METADATA",
+			"[\n][ \t]*Q_PLUGIN_METADATA[ \t]*\\([^\\)]*FILE[ \t]*\"([^\"]+)\""
+		]
+	],
+	"MOC_INCLUDES" : 
+	[
+		"/Users/yuekuoming/code/VisionPostProcess/include",
+		"/opt/homebrew/Cellar/opencv/4.13.0_15/include/opencv4",
+		"/usr/local/include",
+		"/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1",
+		"/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/16/include",
+		"/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include",
+		"/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/include"
+	],
+	"MOC_MACRO_NAMES" : 
+	[
+		"Q_OBJECT",
+		"Q_GADGET",
+		"Q_NAMESPACE",
+		"Q_NAMESPACE_EXPORT",
+		"Q_GADGET_EXPORT",
+		"Q_ENUM_NS"
+	],
+	"MOC_OPTIONS" : [],
+	"MOC_PATH_PREFIX" : false,
+	"MOC_PREDEFS_CMD" : 
+	[
+		"/usr/bin/c++",
+		"-std=gnu++17",
+		"-dM",
+		"-E",
+		"-c",
+		"/Applications/CMake.app/Contents/share/cmake-3.31/Modules/CMakeCXXCompilerABI.cpp"
+	],
+	"MOC_PREDEFS_FILE" : "/Users/yuekuoming/code/VisionPostProcess/build2/tests/test_detection_autogen/moc_predefs.h",
+	"MOC_RELAXED_MODE" : false,
+	"MOC_SKIP" : [],
+	"MULTI_CONFIG" : false,
+	"PARALLEL" : 10,
+	"PARSE_CACHE_FILE" : "/Users/yuekuoming/code/VisionPostProcess/build2/tests/CMakeFiles/test_detection_autogen.dir/ParseCache.txt",
+	"QT_MOC_EXECUTABLE" : "/opt/homebrew/opt/qt/share/qt/libexec/moc",
+	"QT_UIC_EXECUTABLE" : "",
+	"QT_VERSION_MAJOR" : 6,
+	"QT_VERSION_MINOR" : 7,
+	"SETTINGS_FILE" : "/Users/yuekuoming/code/VisionPostProcess/build2/tests/CMakeFiles/test_detection_autogen.dir/AutogenUsed.txt",
+	"SOURCES" : 
+	[
+		[
+			"/Users/yuekuoming/code/VisionPostProcess/tests/test_detection.cpp",
+			"Mu",
+			null
+		]
+	],
+	"USE_BETTER_GRAPH" : false,
+	"VERBOSITY" : 0
+}

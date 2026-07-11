@@ -1,0 +1,9 @@
+{
+	"InstallScripts" : 
+	[
+		"/Users/yuekuoming/code/VisionPostProcess/build/cmake_install.cmake",
+		"/Users/yuekuoming/code/VisionPostProcess/build/examples/cmake_install.cmake",
+		"/Users/yuekuoming/code/VisionPostProcess/build/tests/cmake_install.cmake"
+	],
+	"Parallel" : false
+}
