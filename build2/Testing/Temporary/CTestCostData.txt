@@ -1,5 +1,12 @@
-test_detection 1 0.0191736
-test_annotator 1 0.021564
-test_counter 1 0.0164392
-test_tracker 1 0.0141691
+test_detection 2 0.221659
+test_annotator 2 0.0806505
+test_counter 2 0.0757638
+test_tracker 2 0.072978
+test_video 1 0.216052
+test_geometry 1 0.148351
+test_draw 1 0.147673
+test_fps_monitor 1 1.69268
+test_smoother 1 0.152441
+test_slicer 1 0.15776
+test_compact_mask 1 0.144769
 ---

@@ -1,10 +1,10 @@
-Start testing: Jul 11 08:48 CST
+Start testing: Jul 11 15:49 CST
 ----------------------------------------------------------
-1/4 Testing: test_detection
-1/4 Test: test_detection
+1/11 Testing: test_detection
+1/11 Test: test_detection
 Command: "/Users/yuekuoming/code/VisionPostProcess/build2/tests/test_detection"
 Directory: /Users/yuekuoming/code/VisionPostProcess/build2/tests
-"test_detection" start time: Jul 11 08:48 CST
+"test_detection" start time: Jul 11 15:49 CST
 Output:
 ----------------------------------------------------------
 [PASS] testFromYOLO
@@ -17,29 +17,28 @@ Output:
 [PASS] testEmpty
 [PASS] testClipToImage
 [PASS] testIndexOperator
-[08:48:40.549] ERROR fromYOLO: boxes大小不是4的倍数: 3
+[15:49:58.448] ERROR fromYOLO: boxes大小不是4的倍数: 3
 [PASS] testEmptyInput
 
 All Detection tests passed!
 <end of output>
-Test time =   0.02 sec
+Test time =   0.44 sec
 ----------------------------------------------------------
 Test Passed.
-"test_detection" end time: Jul 11 08:48 CST
+"test_detection" end time: Jul 11 15:49 CST
 "test_detection" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-2/4 Testing: test_annotator
-2/4 Test: test_annotator
+2/11 Testing: test_annotator
+2/11 Test: test_annotator
 Command: "/Users/yuekuoming/code/VisionPostProcess/build2/tests/test_annotator"
 Directory: /Users/yuekuoming/code/VisionPostProcess/build2/tests
-"test_annotator" start time: Jul 11 08:48 CST
+"test_annotator" start time: Jul 11 15:49 CST
 Output:
 ----------------------------------------------------------
-[08:48:40.566] WARN  fromHex: 无效的颜色值: invalid
 [PASS] testColorPalette
 [PASS] testBoxAnnotator
-[08:48:40.567] WARN  BoxAnnotator: 输入图像为空
+[15:49:58.602] WARN  BoxAnnotator: 输入图像为空
 [PASS] testEmptyScene
 [PASS] testEmptyDetections
 [PASS] testBoxOutOfImage
@@ -51,83 +50,339 @@ Output:
 [PASS] testPixelateAnnotator
 [PASS] testHeatMapAnnotator
 [PASS] testIAnnotatorInterface
+[PASS] testEllipseAnnotator
+[PASS] testCornerAnnotator
+[PASS] testTriangleAnnotator
+[PASS] testColorAnnotator
+[PASS] testIconAnnotator
+[PASS] testRichLabelAnnotator
 
 All Annotator tests passed!
 <end of output>
-Test time =   0.02 sec
+Test time =   0.16 sec
 ----------------------------------------------------------
 Test Passed.
-"test_annotator" end time: Jul 11 08:48 CST
+"test_annotator" end time: Jul 11 15:49 CST
 "test_annotator" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-3/4 Testing: test_counter
-3/4 Test: test_counter
+3/11 Testing: test_counter
+3/11 Test: test_counter
 Command: "/Users/yuekuoming/code/VisionPostProcess/build2/tests/test_counter"
 Directory: /Users/yuekuoming/code/VisionPostProcess/build2/tests
-"test_counter" start time: Jul 11 08:48 CST
+"test_counter" start time: Jul 11 15:49 CST
 Output:
 ----------------------------------------------------------
-[08:48:40.587] INFO  LineZone创建: (100,200) -> (300,200)
+[15:49:58.763] INFO  LineZone创建: (100,200) -> (300,200)
 [PASS] testLineZoneCrossing
-[08:48:40.587] INFO  LineZone创建: (100,200) -> (300,200)
+[15:49:58.764] INFO  LineZone创建: (100,200) -> (300,200)
 [PASS] testLineZoneNoCrossing
-[08:48:40.587] INFO  LineZone创建: (100,200) -> (300,200)
+[15:49:58.764] INFO  LineZone创建: (100,200) -> (300,200)
 [PASS] testLineZoneAnnotate
-[08:48:40.588] INFO  PolygonZone创建: 3 个顶点
+[15:49:58.764] INFO  PolygonZone创建: 3 个顶点
 [PASS] testPolygonZoneInside
-[08:48:40.588] INFO  PolygonZone创建: 4 个顶点
+[15:49:58.765] INFO  PolygonZone创建: 4 个顶点
 [PASS] testPolygonZoneEmpty
-[08:48:40.588] INFO  PolygonZone创建: 4 个顶点
-[08:48:40.588] INFO  添加区域: Zone1
-[08:48:40.588] INFO  PolygonZone创建: 4 个顶点
-[08:48:40.588] INFO  添加区域: Zone2
-[08:48:40.588] INFO  清除所有区域
+[15:49:58.765] INFO  PolygonZone创建: 4 个顶点
+[15:49:58.765] INFO  添加区域: Zone1
+[15:49:58.765] INFO  PolygonZone创建: 4 个顶点
+[15:49:58.765] INFO  添加区域: Zone2
+[15:49:58.765] INFO  清除所有区域
 [PASS] testZoneManager
-[08:48:40.588] INFO  LineZone创建: (0,100) -> (200,100)
-[08:48:40.588] INFO  PolygonZone创建: 4 个顶点
-[08:48:40.589] ERROR PolygonZone::annotate异常: OpenCV(4.1.0) /Users/yuekuoming/opencv-4.1.0/modules/core/src/matrix_wrap.cpp:50: error: (-215:Assertion failed) i < 0 in function 'getMat_'
-
+[15:49:58.765] INFO  LineZone创建: (0,100) -> (200,100)
+[15:49:58.765] INFO  PolygonZone创建: 4 个顶点
 [PASS] testICounterInterface
 
 All Counter tests passed!
 <end of output>
-Test time =   0.02 sec
+Test time =   0.15 sec
 ----------------------------------------------------------
 Test Passed.
-"test_counter" end time: Jul 11 08:48 CST
+"test_counter" end time: Jul 11 15:49 CST
 "test_counter" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-4/4 Testing: test_tracker
-4/4 Test: test_tracker
+4/11 Testing: test_tracker
+4/11 Test: test_tracker
 Command: "/Users/yuekuoming/code/VisionPostProcess/build2/tests/test_tracker"
 Directory: /Users/yuekuoming/code/VisionPostProcess/build2/tests
-"test_tracker" start time: Jul 11 08:48 CST
+"test_tracker" start time: Jul 11 15:49 CST
 Output:
 ----------------------------------------------------------
-[08:48:40.603] INFO  IoUTracker初始化: threshold=0.500000 max_lost=30
+[15:49:58.913] INFO  IoUTracker初始化: threshold=0.500000 max_lost=30
 [PASS] testSingleTracking
-[08:48:40.604] INFO  IoUTracker初始化: threshold=0.300000 max_lost=30
+[15:49:58.914] INFO  IoUTracker初始化: threshold=0.300000 max_lost=30
 [PASS] testMultipleTracking
-[08:48:40.604] INFO  IoUTracker初始化: threshold=0.500000 max_lost=30
+[15:49:58.914] INFO  IoUTracker初始化: threshold=0.500000 max_lost=30
 [PASS] testNewTrackCreation
-[08:48:40.604] INFO  IoUTracker初始化: threshold=0.500000 max_lost=3
+[15:49:58.914] INFO  IoUTracker初始化: threshold=0.500000 max_lost=3
 [PASS] testLostTrackCleanup
-[08:48:40.604] INFO  IoUTracker初始化: threshold=0.500000 max_lost=30
+[15:49:58.914] INFO  IoUTracker初始化: threshold=0.500000 max_lost=30
 [PASS] testIoUCalculation
-[08:48:40.604] INFO  IoUTracker初始化: threshold=0.500000 max_lost=30
+[15:49:58.914] INFO  IoUTracker初始化: threshold=0.500000 max_lost=30
 [PASS] testEmptyDetections
-[08:48:40.604] INFO  IoUTracker初始化: threshold=0.300000 max_lost=30
+[15:49:58.914] INFO  IoUTracker初始化: threshold=0.300000 max_lost=30
 [PASS] testITrackerInterface
+[15:49:58.914] INFO  ByteTrack初始化: high=0.600000 low=0.200000 iou=0.300000 max_lost=30
+[PASS] testByteTrackSingleObject
+[15:49:58.914] INFO  ByteTrack初始化: high=0.600000 low=0.200000 iou=0.300000 max_lost=30
+[PASS] testByteTrackMultiObject
+[15:49:58.914] INFO  ByteTrack初始化: high=0.600000 low=0.200000 iou=0.300000 max_lost=3
+[PASS] testByteTrackObjectDisappear
+[15:49:58.914] INFO  ByteTrack初始化: high=0.600000 low=0.200000 iou=0.300000 max_lost=30
+[PASS] testByteTrackLowConfidenceMatch
+[15:49:58.914] INFO  ByteTrack初始化: high=0.600000 low=0.200000 iou=0.300000 max_lost=30
+[15:49:58.914] INFO  ByteTrack初始化: high=0.600000 low=0.200000 iou=0.300000 max_lost=30
+[PASS] testByteTrackEmptyDetections
+[15:49:58.914] INFO  ByteTrack初始化: high=0.600000 low=0.200000 iou=0.300000 max_lost=30
+[PASS] testByteTrackNewObject
+[15:49:58.914] INFO  ByteTrack初始化: high=0.600000 low=0.200000 iou=0.300000 max_lost=30
+[PASS] testByteTrackGetActiveCount
 
 All Tracker tests passed!
 <end of output>
-Test time =   0.01 sec
+Test time =   0.15 sec
 ----------------------------------------------------------
 Test Passed.
-"test_tracker" end time: Jul 11 08:48 CST
+"test_tracker" end time: Jul 11 15:49 CST
 "test_tracker" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-End testing: Jul 11 08:48 CST
+5/11 Testing: test_video
+5/11 Test: test_video
+Command: "/Users/yuekuoming/code/VisionPostProcess/build2/tests/test_video"
+Directory: /Users/yuekuoming/code/VisionPostProcess/build2/tests
+"test_video" start time: Jul 11 15:49 CST
+Output:
+----------------------------------------------------------
+=== VideoProcessor 测试 ===
+测试1: VideoInfo::fromPath 无效路径
+OpenCV: Couldn't read video stream from file "/tmp/nonexistent_video.mp4"
+[15:49:59.082] ERROR VideoInfo::fromPath: 无法打开视频: /tmp/nonexistent_video.mp4
+  [PASS] info.width == 0
+  [PASS] info.height == 0
+  [PASS] info.total_frames == 0
+测试2: VideoFrameGenerator 无效文件
+OpenCV: Couldn't read video stream from file "/tmp/nonexistent_video.mp4"
+[15:49:59.082] ERROR VideoFrameGenerator: 无法打开视频: /tmp/nonexistent_video.mp4
+  [PASS] !gen.hasNext()
+[15:49:59.082] WARN  VideoFrameGenerator::next: 读取失败，帧 0
+  [PASS] frame.empty()
+测试3: VideoSink 创建和写入
+  [PASS] sink.isOpened()
+  [PASS] f != nullptr
+测试4: VideoFrameGenerator 读取视频
+  [PASS] gen.hasNext()
+  读取到 10 帧
+  [PASS] frame_count > 0
+测试5: processVideo 批量处理
+[15:49:59.125] INFO  processVideo: 完成，共处理 10 帧
+  回调调用 10 次
+  [PASS] callback_count > 0
+  [PASS] f != nullptr
+测试6: VideoFrameGenerator reset
+  [PASS] after <= before
+
+=== 测试结果: 12/12 passed ===
+<end of output>
+Test time =   0.22 sec
+----------------------------------------------------------
+Test Passed.
+"test_video" end time: Jul 11 15:49 CST
+"test_video" time elapsed: 00:00:00
+----------------------------------------------------------
+
+6/11 Testing: test_geometry
+6/11 Test: test_geometry
+Command: "/Users/yuekuoming/code/VisionPostProcess/build2/tests/test_geometry"
+Directory: /Users/yuekuoming/code/VisionPostProcess/build2/tests
+"test_geometry" start time: Jul 11 15:49 CST
+Output:
+----------------------------------------------------------
+=== Geometry 测试 ===
+测试1: polygon ↔ mask 往返
+  [PASS] mask.rows == 200
+  [PASS] mask.cols == 200
+  [PASS] nonzero > 0
+  [PASS] !polys.empty()
+  [PASS] extractedArea > 1000
+测试2: polygonToXYXY
+  [PASS] bbox.x == 15
+  [PASS] bbox.y == 25
+  [PASS] bbox.width >= 65 && bbox.width <= 66
+  [PASS] bbox.height >= 65 && bbox.height <= 66
+测试3: maskToXYXY
+  [PASS] !boxes.empty()
+  [PASS] found
+测试4: filterPolygonsByArea
+  [PASS] filtered.size() == 2
+测试5: getPolygonCenter
+  [PASS] abs(center.x - 50) <= 5
+  [PASS] abs(center.y - 50) <= 5
+测试6: boxIoUBatch
+  [PASS] iou.size() == 1
+  [PASS] iou[0].size() == 3
+  [PASS] abs(iou[0][0] - 1.0f) < 0.01f
+  [PASS] iou[0][1] > 0 && iou[0][1] < 1
+  [PASS] abs(iou[0][2] - 0.0f) < 0.01f
+测试7: nonMaxSuppression
+  [PASS] keep.size() == 2
+  [PASS] keep[0] == 0
+  [PASS] keep[1] == 2
+测试8: 空输入不崩溃
+  [PASS] polys.empty()
+  [PASS] bbox.area() == 0
+  [PASS] keep.empty()
+  [PASS] iou.empty()
+
+=== 测试结果: 26/26 passed ===
+<end of output>
+Test time =   0.15 sec
+----------------------------------------------------------
+Test Passed.
+"test_geometry" end time: Jul 11 15:49 CST
+"test_geometry" time elapsed: 00:00:00
+----------------------------------------------------------
+
+7/11 Testing: test_draw
+7/11 Test: test_draw
+Command: "/Users/yuekuoming/code/VisionPostProcess/build2/tests/test_draw"
+Directory: /Users/yuekuoming/code/VisionPostProcess/build2/tests
+"test_draw" start time: Jul 11 15:49 CST
+Output:
+----------------------------------------------------------
+=== DrawUtils 测试 ===
+测试1: drawFilledRectangle
+  [PASS] pixel[1] == 255
+  [PASS] pixel[0] == 0
+  [PASS] pixel[2] == 0
+  [PASS] corner[0] == 0 && corner[1] == 0 && corner[2] == 0
+测试2: drawPolygon 轮廓模式
+  [PASS] edge[2] == 255
+  [PASS] center[0] == 0 && center[1] == 0 && center[2] == 0
+测试3: drawPolygon 填充模式
+  [PASS] center[0] == 255
+测试4: drawText
+  [PASS] foundContent
+测试5: 空输入不崩溃
+  [PASS] true
+测试6: drawText 边界处理
+  [PASS] true
+
+=== 测试结果: 10/10 passed ===
+<end of output>
+Test time =   0.15 sec
+----------------------------------------------------------
+Test Passed.
+"test_draw" end time: Jul 11 15:49 CST
+"test_draw" time elapsed: 00:00:00
+----------------------------------------------------------
+
+8/11 Testing: test_fps_monitor
+8/11 Test: test_fps_monitor
+Command: "/Users/yuekuoming/code/VisionPostProcess/build2/tests/test_fps_monitor"
+Directory: /Users/yuekuoming/code/VisionPostProcess/build2/tests
+"test_fps_monitor" start time: Jul 11 15:49 CST
+Output:
+----------------------------------------------------------
+[PASS] testZeroTicks
+[PASS] testOneTick
+  Measured FPS: 25.2794, Expected FPS: 24.4079
+  Measured latency: 39.5579 ms
+[PASS] testApprox30FPS
+  After 100 ticks - FPS: 682.443, latency: 1.46532 ms
+[PASS] testSlidingWindowOverflow
+[PASS] testReset
+  Small window (5) FPS: 76.7103
+[PASS] testSmallWindow
+
+All FPSMonitor tests passed!
+<end of output>
+Test time =   1.69 sec
+----------------------------------------------------------
+Test Passed.
+"test_fps_monitor" end time: Jul 11 15:50 CST
+"test_fps_monitor" time elapsed: 00:00:01
+----------------------------------------------------------
+
+9/11 Testing: test_smoother
+9/11 Test: test_smoother
+Command: "/Users/yuekuoming/code/VisionPostProcess/build2/tests/test_smoother"
+Directory: /Users/yuekuoming/code/VisionPostProcess/build2/tests
+"test_smoother" start time: Jul 11 15:50 CST
+Output:
+----------------------------------------------------------
+[PASS] testFirstFrameNoOutput
+[PASS] testAfterThreeFramesOutput
+[PASS] testEMASmoothing
+[PASS] testNoTrackerIdPassthrough
+[PASS] testReset
+[PASS] testMissesCleanup
+[PASS] testMultipleTrackers
+
+All DetectionsSmoother tests passed!
+<end of output>
+Test time =   0.15 sec
+----------------------------------------------------------
+Test Passed.
+"test_smoother" end time: Jul 11 15:50 CST
+"test_smoother" time elapsed: 00:00:00
+----------------------------------------------------------
+
+10/11 Testing: test_slicer
+10/11 Test: test_slicer
+Command: "/Users/yuekuoming/code/VisionPostProcess/build2/tests/test_slicer"
+Directory: /Users/yuekuoming/code/VisionPostProcess/build2/tests
+"test_slicer" start time: Jul 11 15:50 CST
+Output:
+----------------------------------------------------------
+[PASS] testSmallImageDirectCallback
+  Callback called 9 times
+  Total detections before NMS: 9
+[PASS] testLargeImageMultipleSlices
+  Callback called 9 times
+  Detections after NMS: 9
+[PASS] testOverlapNMSDedup
+[15:50:01.425] WARN  InferenceSlicer::slice: 输入图像为空
+[PASS] testEmptyImageNoCrash
+[PASS] testEmptyDetectionsNoCrash
+[PASS] testBboxOffset
+
+All InferenceSlicer tests passed!
+<end of output>
+Test time =   0.16 sec
+----------------------------------------------------------
+Test Passed.
+"test_slicer" end time: Jul 11 15:50 CST
+"test_slicer" time elapsed: 00:00:00
+----------------------------------------------------------
+
+11/11 Testing: test_compact_mask
+11/11 Test: test_compact_mask
+Command: "/Users/yuekuoming/code/VisionPostProcess/build2/tests/test_compact_mask"
+Directory: /Users/yuekuoming/code/VisionPostProcess/build2/tests
+"test_compact_mask" start time: Jul 11 15:50 CST
+Output:
+----------------------------------------------------------
+[PASS] testAllBlackMask
+[PASS] testAllWhiteMask
+  Checkerboard RLE entries: 57
+[PASS] testCheckerboardMask
+[PASS] testDecodeExactMatch
+  Compression ratio: 50000x
+  RLE entries: 20 for 1000000 pixels
+[PASS] testCompressionRatio
+[PASS] testSinglePixelMasks
+[PASS] testAlternatingPattern
+[PASS] testCompressionRatioCalculation
+
+All CompactMask tests passed!
+<end of output>
+Test time =   0.14 sec
+----------------------------------------------------------
+Test Passed.
+"test_compact_mask" end time: Jul 11 15:50 CST
+"test_compact_mask" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Jul 11 15:50 CST
