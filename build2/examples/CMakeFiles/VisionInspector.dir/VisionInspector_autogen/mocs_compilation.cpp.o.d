@@ -1347,6 +1347,15 @@ examples/CMakeFiles/VisionInspector.dir/VisionInspector_autogen/mocs_compilation
   /Users/yuekuoming/code/VisionPostProcess/include/Counter.h \
   /Users/yuekuoming/code/VisionPostProcess/include/Tracker.h \
   /Users/yuekuoming/code/VisionPostProcess/include/Logger.h \
+  /Users/yuekuoming/code/VisionPostProcess/include/FPSMonitor.h \
+  /Users/yuekuoming/code/VisionPostProcess/include/DetectionsSmoother.h \
+  /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/QCheckBox \
+  /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/qcheckbox.h \
+  /opt/homebrew/opt/qt/lib/QtCore.framework/Headers/QPropertyAnimation \
+  /opt/homebrew/opt/qt/lib/QtCore.framework/Headers/qpropertyanimation.h \
+  /opt/homebrew/opt/qt/include/QtCore/qvariantanimation.h \
+  /opt/homebrew/opt/qt/include/QtCore/qabstractanimation.h \
+  /opt/homebrew/opt/qt/include/QtCore/qeasingcurve.h \
   /opt/homebrew/opt/qt/include/QtGui/qtextcursor.h \
   /opt/homebrew/opt/qt/include/QtGui/qtextformat.h \
   /opt/homebrew/opt/qt/include/QtGui/qpen.h \

@@ -27,6 +27,7 @@
 #include <QFile>
 #include <QTextStream>
 #include <QResizeEvent>
+#include <QGraphicsOpacityEffect>
 #include <chrono>
 #include <cmath>
 #include <random>
@@ -118,8 +119,10 @@ static QString industrialQSS() {
         // 表格 - 表头蓝底白字
         "QTableWidget {"
         "  border: 1px solid %3; gridline-color: %3; background: %2;"
-        "  font-size: 12px; font-family: %5; }"
+        "  font-size: 12px; font-family: %5;"
+        "  alternate-background-color: #F9FAFB; }"
         "QTableWidget::item { padding: 4px 8px; }"
+        "QTableWidget::item:alternate { background-color: #F9FAFB; }"
         "QHeaderView::section {"
         "  background-color: %4; color: #FFFFFF;"
         "  border: none; padding: 6px 8px;"
@@ -207,9 +210,11 @@ VisionInspector::VisionInspector(QWidget* parent)
     : QMainWindow(parent), timer_(new QTimer(this)),
       isDetecting_(false), frameCount_(0), totalProcessTime_(0.0),
       currentAnnotatorIdx_(0), drawingZone_(false),
-      okCount_(0), ngCount_(0), tracker_(0.3f, 30),
+      okCount_(0), ngCount_(0),
+      tracker_(std::make_unique<IoUTracker>(0.3f, 30)),
       emergencyStopped_(false),
-      zoomFactor_(1.0), dragging_(false), showCrosshair_(true) {
+      zoomFactor_(1.0), dragging_(false), showCrosshair_(true),
+      estopAnimation_(nullptr) {
     VPP_LOG_INFO("VisionInspector startup");
 
     // Load default language (en-US)
@@ -222,6 +227,14 @@ VisionInspector::VisionInspector(QWidget* parent)
     annotators_.push_back(std::make_unique<BlurAnnotator>(25));
     annotators_.push_back(std::make_unique<MaskAnnotator>(0.5f));
     annotators_.push_back(std::make_unique<HeatMapAnnotator>(HeatMapAnnotator::CONFIDENCE));
+
+    // 新增标注器（Phase 1实现）
+    annotators_.push_back(std::make_unique<EllipseAnnotator>());
+    annotators_.push_back(std::make_unique<CornerAnnotator>());
+    annotators_.push_back(std::make_unique<TriangleAnnotator>());
+    annotators_.push_back(std::make_unique<ColorAnnotator>());
+    annotators_.push_back(std::make_unique<IconAnnotator>());
+    annotators_.push_back(std::make_unique<RichLabelAnnotator>());
 
     setupUI();
     applyStyle();
@@ -245,12 +258,12 @@ void VisionInspector::setupUI() {
     toolbar->setMovable(false);
     toolbar->setIconSize(QSize(20, 20));
 
-    openImageBtn_ = new QPushButton(i18n.tr("toolbar.open_image"));
-    openVideoBtn_ = new QPushButton(i18n.tr("toolbar.open_video"));
-    startBtn_ = new QPushButton(i18n.tr("toolbar.start"));
-    stopBtn_ = new QPushButton(i18n.tr("toolbar.stop"));
-    exportBtn_ = new QPushButton(i18n.tr("toolbar.export"));
-    emergencyStopBtn_ = new QPushButton(i18n.tr("toolbar.estop"));
+    openImageBtn_ = new QPushButton(QString::fromUtf8("\xf0\x9f\x93\x82 ") + i18n.tr("toolbar.open_image"));
+    openVideoBtn_ = new QPushButton(QString::fromUtf8("\xf0\x9f\x8e\xac ") + i18n.tr("toolbar.open_video"));
+    startBtn_ = new QPushButton(QString::fromUtf8("\xe2\x96\xb6 ") + i18n.tr("toolbar.start"));
+    stopBtn_ = new QPushButton(QString::fromUtf8("\xe2\x8f\xb9 ") + i18n.tr("toolbar.stop"));
+    exportBtn_ = new QPushButton(QString::fromUtf8("\xf0\x9f\x92\xbe ") + i18n.tr("toolbar.export"));
+    emergencyStopBtn_ = new QPushButton(QString::fromUtf8("\xe2\x9b\x94 ") + i18n.tr("toolbar.estop"));
     emergencyStopBtn_->setObjectName("emergencyStopBtn");
 
     // Language switch button
@@ -308,6 +321,12 @@ void VisionInspector::setupUI() {
     annotatorCombo_->addItem(i18n.tr("panel.annotator.blur"));
     annotatorCombo_->addItem(i18n.tr("panel.annotator.mask"));
     annotatorCombo_->addItem(i18n.tr("panel.annotator.heatmap"));
+    annotatorCombo_->addItem(i18n.tr("panel.annotator.ellipse"));
+    annotatorCombo_->addItem(i18n.tr("panel.annotator.corner"));
+    annotatorCombo_->addItem(i18n.tr("panel.annotator.triangle"));
+    annotatorCombo_->addItem(i18n.tr("panel.annotator.color"));
+    annotatorCombo_->addItem(i18n.tr("panel.annotator.icon"));
+    annotatorCombo_->addItem(i18n.tr("panel.annotator.richlabel"));
     annotL->addWidget(annotatorCombo_);
     leftLayout->addWidget(annotGroup_);
 
@@ -320,6 +339,27 @@ void VisionInspector::setupUI() {
     clearZoneBtn_->setProperty("variant", "secondary");
     zoneL->addWidget(clearZoneBtn_);
     leftLayout->addWidget(zoneGroup_);
+
+    // Tracker
+    trackerGroup_ = new QGroupBox(i18n.tr("panel.tracker"));
+    QVBoxLayout* trackerL = new QVBoxLayout(trackerGroup_);
+    trackerL->setSpacing(8);
+    trackerL->setContentsMargins(12, 8, 12, 12);
+    trackerCombo_ = new QComboBox();
+    trackerCombo_->addItem(i18n.tr("panel.tracker.iou"));
+    trackerCombo_->addItem(i18n.tr("panel.tracker.bytetrack"));
+    trackerL->addWidget(trackerCombo_);
+    leftLayout->addWidget(trackerGroup_);
+
+    // Smoother
+    smootherGroup_ = new QGroupBox(i18n.tr("panel.smoother"));
+    QVBoxLayout* smootherL = new QVBoxLayout(smootherGroup_);
+    smootherL->setSpacing(8);
+    smootherL->setContentsMargins(12, 8, 12, 12);
+    smootherCheck_ = new QCheckBox(i18n.tr("panel.smoother.enable"));
+    smootherL->addWidget(smootherCheck_);
+    leftLayout->addWidget(smootherGroup_);
+
     leftLayout->addStretch();
 
     // === 中心图像区 ===
@@ -406,6 +446,7 @@ void VisionInspector::setupUI() {
     resultsTable_->setColumnWidth(4, 40);   // W
     resultsTable_->setColumnWidth(5, 40);   // H
     resultsTable_->setMaximumHeight(200);
+    resultsTable_->setAlternatingRowColors(true);
     resL->addWidget(resultsTable_);
     rightLayout->addWidget(resGroup_);
 
@@ -477,11 +518,25 @@ void VisionInspector::setupUI() {
             this, &VisionInspector::onAnnotatorChanged);
     connect(modeCombo_, QOverload<int>::of(&QComboBox::currentIndexChanged),
             this, &VisionInspector::onModeChanged);
+    connect(trackerCombo_, QOverload<int>::of(&QComboBox::currentIndexChanged),
+            this, &VisionInspector::onTrackerChanged);
     connect(clearZoneBtn_, &QPushButton::clicked, this, &VisionInspector::onClearZones);
 }
 
 void VisionInspector::applyStyle() {
     setStyleSheet(industrialQSS());
+
+    // E-STOP按钮脉动动画 - 对windowOpacity做周期性变化
+    // 使用graphicsEffect的opacity属性实现脉动
+    auto* effect = new QGraphicsOpacityEffect(emergencyStopBtn_);
+    emergencyStopBtn_->setGraphicsEffect(effect);
+    estopAnimation_ = new QPropertyAnimation(effect, "opacity", this);
+    estopAnimation_->setDuration(1000);
+    estopAnimation_->setStartValue(1.0);
+    estopAnimation_->setKeyValueAt(0.5, 0.5);
+    estopAnimation_->setEndValue(1.0);
+    estopAnimation_->setLoopCount(-1);  // 无限循环
+    estopAnimation_->start();
 }
 
 void VisionInspector::retranslateUI() {
@@ -490,13 +545,13 @@ void VisionInspector::retranslateUI() {
     // Window title
     setWindowTitle(i18n.tr("window.title"));
 
-    // Toolbar buttons
-    openImageBtn_->setText(i18n.tr("toolbar.open_image"));
-    openVideoBtn_->setText(i18n.tr("toolbar.open_video"));
-    startBtn_->setText(i18n.tr("toolbar.start"));
-    stopBtn_->setText(i18n.tr("toolbar.stop"));
-    exportBtn_->setText(i18n.tr("toolbar.export"));
-    emergencyStopBtn_->setText(i18n.tr("toolbar.estop"));
+    // Toolbar buttons (with emoji prefixes)
+    openImageBtn_->setText(QString::fromUtf8("\xf0\x9f\x93\x82 ") + i18n.tr("toolbar.open_image"));
+    openVideoBtn_->setText(QString::fromUtf8("\xf0\x9f\x8e\xac ") + i18n.tr("toolbar.open_video"));
+    startBtn_->setText(QString::fromUtf8("\xe2\x96\xb6 ") + i18n.tr("toolbar.start"));
+    stopBtn_->setText(QString::fromUtf8("\xe2\x8f\xb9 ") + i18n.tr("toolbar.stop"));
+    exportBtn_->setText(QString::fromUtf8("\xf0\x9f\x92\xbe ") + i18n.tr("toolbar.export"));
+    emergencyStopBtn_->setText(QString::fromUtf8("\xe2\x9b\x94 ") + i18n.tr("toolbar.estop"));
     languageBtn_->setText(i18n.tr("toolbar.language"));
 
     // Left panel group boxes
@@ -504,6 +559,9 @@ void VisionInspector::retranslateUI() {
     annotGroup_->setTitle(i18n.tr("panel.annotator"));
     zoneGroup_->setTitle(i18n.tr("panel.zone"));
     clearZoneBtn_->setText(i18n.tr("panel.clear_zones"));
+    trackerGroup_->setTitle(i18n.tr("panel.tracker"));
+    smootherGroup_->setTitle(i18n.tr("panel.smoother"));
+    smootherCheck_->setText(i18n.tr("panel.smoother.enable"));
 
     // Mode combo items
     int modeIdx = modeCombo_->currentIndex();
@@ -525,8 +583,23 @@ void VisionInspector::retranslateUI() {
     annotatorCombo_->addItem(i18n.tr("panel.annotator.blur"));
     annotatorCombo_->addItem(i18n.tr("panel.annotator.mask"));
     annotatorCombo_->addItem(i18n.tr("panel.annotator.heatmap"));
+    annotatorCombo_->addItem(i18n.tr("panel.annotator.ellipse"));
+    annotatorCombo_->addItem(i18n.tr("panel.annotator.corner"));
+    annotatorCombo_->addItem(i18n.tr("panel.annotator.triangle"));
+    annotatorCombo_->addItem(i18n.tr("panel.annotator.color"));
+    annotatorCombo_->addItem(i18n.tr("panel.annotator.icon"));
+    annotatorCombo_->addItem(i18n.tr("panel.annotator.richlabel"));
     annotatorCombo_->setCurrentIndex(annotIdx);
     annotatorCombo_->blockSignals(false);
+
+    // Tracker combo items
+    int trackerIdx = trackerCombo_->currentIndex();
+    trackerCombo_->blockSignals(true);
+    trackerCombo_->clear();
+    trackerCombo_->addItem(i18n.tr("panel.tracker.iou"));
+    trackerCombo_->addItem(i18n.tr("panel.tracker.bytetrack"));
+    trackerCombo_->setCurrentIndex(trackerIdx);
+    trackerCombo_->blockSignals(false);
 
     // Right panel group boxes
     statsGroup_->setTitle(i18n.tr("panel.ok_ng_stats"));
@@ -557,7 +630,7 @@ void VisionInspector::retranslateUI() {
         static_cast<int>(currentDetections_.size())));
     statusTimeLabel_->setText(i18n.tr("status.time_format").arg(totalProcessTime_, 0, 'f', 1));
     statusFpsLabel_->setText(i18n.tr("status.fps_format").arg(
-        totalProcessTime_ > 0 ? QString::number(1000.0 / totalProcessTime_, 'f', 1) : "--"));
+        fpsMonitor_.getFPS() > 0 ? QString::number(fpsMonitor_.getFPS(), 'f', 1) : "--"));
 }
 
 void VisionInspector::onLanguageChanged() {
@@ -569,11 +642,14 @@ void VisionInspector::onLanguageChanged() {
 }
 
 void VisionInspector::updateLED(const QString& color) {
-    // 直接设置LED样式（覆盖全局QSS中该控件的部分）
+    // LED发光效果 - 径向渐变模拟box-shadow发光
     ledLabel_->setStyleSheet(QString(
-        "QLabel#ledLabel { background-color: %1;"
-        " border-radius: 7px; min-width: 14px; max-width: 14px;"
-        " min-height: 14px; max-height: 14px; }"
+        "QLabel#ledLabel {"
+        "  background-color: qradialGradient(spread:pad, cx:0.5, cy:0.5, radius:0.5,"
+        "    stop:0 %1, stop:0.7 %1, stop:1 rgba(0,0,0,0));"
+        "  border-radius: 7px; min-width: 14px; max-width: 14px;"
+        "  min-height: 14px; max-height: 14px;"
+        "  border: 1px solid %1; }"
     ).arg(color));
 }
 
@@ -655,13 +731,16 @@ void VisionInspector::onOpenImage() {
             return;
         }
         okCount_ = 0; ngCount_ = 0; frameCount_ = 0;
-        tracker_ = IoUTracker(0.3f, 30);
+        tracker_.reset(new IoUTracker(0.3f, 30));
         emergencyStopped_ = false;
 
         auto s = std::chrono::high_resolution_clock::now();
         currentDetections_ = generateMockDetections(currentFrame_);
         currentDetections_.clipToImage(currentFrame_.size());
-        tracker_.update(currentDetections_);
+        tracker_->update(currentDetections_);
+        if (smootherCheck_->isChecked()) {
+            currentDetections_ = smoother_.smooth(currentDetections_);
+        }
         annotatedFrame_ = annotators_[currentAnnotatorIdx_]->annotate(currentFrame_, currentDetections_);
         auto e = std::chrono::high_resolution_clock::now();
         totalProcessTime_ = std::chrono::duration<double, std::milli>(e - s).count();
@@ -683,7 +762,7 @@ void VisionInspector::onOpenImage() {
         statusDetectLabel_->setText(TR("status.detections_format").arg(currentDetections_.size()));
         statusTimeLabel_->setText(TR("status.time_format").arg(totalProcessTime_, 0, 'f', 1));
         statusFpsLabel_->setText(TR("status.fps_format").arg(
-            1000.0 / std::max(totalProcessTime_, 0.01), 0, 'f', 1));
+            fpsMonitor_.getFPS() > 0 ? QString::number(fpsMonitor_.getFPS(), 'f', 1) : "--"));
     } catch (const std::exception& e) {
         VPP_LOG_ERROR(std::string("Open image exception: ") + e.what());
         QMessageBox::warning(this, TR("dialog.error"), e.what());
@@ -707,7 +786,7 @@ void VisionInspector::onOpenVideo() {
         return;
     }
     okCount_ = 0; ngCount_ = 0; frameCount_ = 0;
-    tracker_ = IoUTracker(0.3f, 30);
+    tracker_.reset(new IoUTracker(0.3f, 30));
     emergencyStopped_ = false;
 
     cv::Mat frame;
@@ -715,7 +794,10 @@ void VisionInspector::onOpenVideo() {
     if (!frame.empty()) {
         currentFrame_ = frame;
         currentDetections_ = generateMockDetections(frame);
-        tracker_.update(currentDetections_);
+        tracker_->update(currentDetections_);
+        if (smootherCheck_->isChecked()) {
+            currentDetections_ = smoother_.smooth(currentDetections_);
+        }
         annotatedFrame_ = annotators_[currentAnnotatorIdx_]->annotate(currentFrame_, currentDetections_);
         zoomFactor_ = 1.0;
         displayImage(annotatedFrame_);
@@ -772,20 +854,24 @@ void VisionInspector::onNextFrame() {
     currentFrame_ = frame;
     currentDetections_ = generateMockDetections(frame);
     currentDetections_.clipToImage(frame.size());
-    tracker_.update(currentDetections_);
+    tracker_->update(currentDetections_);
+    if (smootherCheck_->isChecked()) {
+        currentDetections_ = smoother_.smooth(currentDetections_);
+    }
     auto zoneStatuses = zoneManager_.trigger(currentDetections_);
     annotatedFrame_ = annotators_[currentAnnotatorIdx_]->annotate(frame, currentDetections_);
     annotatedFrame_ = zoneManager_.annotate(annotatedFrame_, zoneStatuses);
     auto e = std::chrono::high_resolution_clock::now();
     totalProcessTime_ = std::chrono::duration<double, std::milli>(e - s).count();
     frameCount_++;
+    fpsMonitor_.tick();
 
     displayImage(annotatedFrame_);
     updateResultsTable();
     updateStats();
 
     // 更新Status栏
-    double fps = 1000.0 / std::max(totalProcessTime_, 0.01);
+    double fps = fpsMonitor_.getFPS();
     statusDetectLabel_->setText(TR("status.detections_format").arg(currentDetections_.size()));
     statusTimeLabel_->setText(TR("status.time_format").arg(totalProcessTime_, 0, 'f', 1));
     statusFpsLabel_->setText(TR("status.fps_format").arg(fps, 0, 'f', 1));
@@ -837,6 +923,16 @@ void VisionInspector::onAnnotatorChanged(int index) {
 
 void VisionInspector::onModeChanged(int index) {
     drawingZone_ = (index == 1);  // Zone Count模式
+}
+
+void VisionInspector::onTrackerChanged(int index) {
+    // 根据选择创建对应的跟踪器
+    if (index == 0) {
+        tracker_.reset(new IoUTracker(0.3f, 30));
+    } else if (index == 1) {
+        tracker_.reset(new ByteTrack(0.6f, 0.2f, 0.3f, 30));
+    }
+    VPP_LOG_INFO("Tracker changed to index: " + std::to_string(index));
 }
 
 void VisionInspector::onClearZones() {

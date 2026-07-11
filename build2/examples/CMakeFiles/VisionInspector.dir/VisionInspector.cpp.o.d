@@ -1346,6 +1346,15 @@ examples/CMakeFiles/VisionInspector.dir/VisionInspector.cpp.o: \
   /Users/yuekuoming/code/VisionPostProcess/include/Counter.h \
   /Users/yuekuoming/code/VisionPostProcess/include/Tracker.h \
   /Users/yuekuoming/code/VisionPostProcess/include/Logger.h \
+  /Users/yuekuoming/code/VisionPostProcess/include/FPSMonitor.h \
+  /Users/yuekuoming/code/VisionPostProcess/include/DetectionsSmoother.h \
+  /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/QCheckBox \
+  /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/qcheckbox.h \
+  /opt/homebrew/opt/qt/lib/QtCore.framework/Headers/QPropertyAnimation \
+  /opt/homebrew/opt/qt/lib/QtCore.framework/Headers/qpropertyanimation.h \
+  /opt/homebrew/opt/qt/include/QtCore/qvariantanimation.h \
+  /opt/homebrew/opt/qt/include/QtCore/qabstractanimation.h \
+  /opt/homebrew/opt/qt/include/QtCore/qeasingcurve.h \
   /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/QApplication \
   /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/qapplication.h \
   /opt/homebrew/opt/qt/include/QtCore/qcoreapplication.h \
@@ -1418,6 +1427,8 @@ examples/CMakeFiles/VisionInspector.dir/VisionInspector.cpp.o: \
   /opt/homebrew/opt/qt/lib/QtCore.framework/Headers/QTextStream \
   /opt/homebrew/opt/qt/lib/QtCore.framework/Headers/qtextstream.h \
   /opt/homebrew/opt/qt/lib/QtGui.framework/Headers/QResizeEvent \
+  /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/QGraphicsOpacityEffect \
+  /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/qgraphicseffect.h \
   /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/random \
   /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__random/bernoulli_distribution.h \
   /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__random/uniform_real_distribution.h \

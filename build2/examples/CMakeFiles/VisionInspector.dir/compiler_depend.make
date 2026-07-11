@@ -1064,6 +1064,8 @@ examples/CMakeFiles/VisionInspector.dir/VisionInspector.cpp.o: /Users/yuekuoming
   /Users/yuekuoming/code/VisionPostProcess/include/Annotator.h \
   /Users/yuekuoming/code/VisionPostProcess/include/Counter.h \
   /Users/yuekuoming/code/VisionPostProcess/include/Detection.h \
+  /Users/yuekuoming/code/VisionPostProcess/include/DetectionsSmoother.h \
+  /Users/yuekuoming/code/VisionPostProcess/include/FPSMonitor.h \
   /Users/yuekuoming/code/VisionPostProcess/include/Logger.h \
   /Users/yuekuoming/code/VisionPostProcess/include/Tracker.h \
   /opt/homebrew/Cellar/opencv/4.13.0_15/include/opencv4/opencv2/imgproc/segmentation.hpp \
@@ -1185,6 +1187,7 @@ examples/CMakeFiles/VisionInspector.dir/VisionInspector.cpp.o: /Users/yuekuoming
   /opt/homebrew/opt/qt/include/QtCore/q20memory.h \
   /opt/homebrew/opt/qt/include/QtCore/q20type_traits.h \
   /opt/homebrew/opt/qt/include/QtCore/q23utility.h \
+  /opt/homebrew/opt/qt/include/QtCore/qabstractanimation.h \
   /opt/homebrew/opt/qt/include/QtCore/qabstractitemmodel.h \
   /opt/homebrew/opt/qt/include/QtCore/qalgorithms.h \
   /opt/homebrew/opt/qt/include/QtCore/qanystringview.h \
@@ -1224,6 +1227,7 @@ examples/CMakeFiles/VisionInspector.dir/VisionInspector.cpp.o: /Users/yuekuoming
   /opt/homebrew/opt/qt/include/QtCore/qdeadlinetimer.h \
   /opt/homebrew/opt/qt/include/QtCore/qdebug.h \
   /opt/homebrew/opt/qt/include/QtCore/qdir.h \
+  /opt/homebrew/opt/qt/include/QtCore/qeasingcurve.h \
   /opt/homebrew/opt/qt/include/QtCore/qelapsedtimer.h \
   /opt/homebrew/opt/qt/include/QtCore/qendian.h \
   /opt/homebrew/opt/qt/include/QtCore/qeventloop.h \
@@ -1319,6 +1323,7 @@ examples/CMakeFiles/VisionInspector.dir/VisionInspector.cpp.o: /Users/yuekuoming
   /opt/homebrew/opt/qt/include/QtCore/qutf8stringview.h \
   /opt/homebrew/opt/qt/include/QtCore/quuid.h \
   /opt/homebrew/opt/qt/include/QtCore/qvariant.h \
+  /opt/homebrew/opt/qt/include/QtCore/qvariantanimation.h \
   /opt/homebrew/opt/qt/include/QtCore/qvarlengtharray.h \
   /opt/homebrew/opt/qt/include/QtCore/qversiontagging.h \
   /opt/homebrew/opt/qt/include/QtCore/qxptype_traits.h \
@@ -1393,12 +1398,14 @@ examples/CMakeFiles/VisionInspector.dir/VisionInspector.cpp.o: /Users/yuekuoming
   /opt/homebrew/opt/qt/lib/QtCore.framework/Headers/QFileInfo \
   /opt/homebrew/opt/qt/lib/QtCore.framework/Headers/QJsonDocument \
   /opt/homebrew/opt/qt/lib/QtCore.framework/Headers/QJsonObject \
+  /opt/homebrew/opt/qt/lib/QtCore.framework/Headers/QPropertyAnimation \
   /opt/homebrew/opt/qt/lib/QtCore.framework/Headers/QTextStream \
   /opt/homebrew/opt/qt/lib/QtCore.framework/Headers/QTimer \
   /opt/homebrew/opt/qt/lib/QtCore.framework/Headers/qfile.h \
   /opt/homebrew/opt/qt/lib/QtCore.framework/Headers/qfileinfo.h \
   /opt/homebrew/opt/qt/lib/QtCore.framework/Headers/qjsondocument.h \
   /opt/homebrew/opt/qt/lib/QtCore.framework/Headers/qjsonobject.h \
+  /opt/homebrew/opt/qt/lib/QtCore.framework/Headers/qpropertyanimation.h \
   /opt/homebrew/opt/qt/lib/QtCore.framework/Headers/qtextstream.h \
   /opt/homebrew/opt/qt/lib/QtCore.framework/Headers/qtimer.h \
   /opt/homebrew/opt/qt/lib/QtGui.framework/Headers/QFont \
@@ -1410,9 +1417,11 @@ examples/CMakeFiles/VisionInspector.dir/VisionInspector.cpp.o: /Users/yuekuoming
   /opt/homebrew/opt/qt/lib/QtGui.framework/Headers/qfont.h \
   /opt/homebrew/opt/qt/lib/QtGui.framework/Headers/qpainter.h \
   /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/QApplication \
+  /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/QCheckBox \
   /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/QComboBox \
   /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/QFileDialog \
   /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/QFrame \
+  /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/QGraphicsOpacityEffect \
   /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/QGridLayout \
   /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/QGroupBox \
   /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/QHBoxLayout \
@@ -1434,9 +1443,11 @@ examples/CMakeFiles/VisionInspector.dir/VisionInspector.cpp.o: /Users/yuekuoming
   /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/QVBoxLayout \
   /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/qapplication.h \
   /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/qboxlayout.h \
+  /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/qcheckbox.h \
   /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/qcombobox.h \
   /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/qfiledialog.h \
   /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/qframe.h \
+  /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/qgraphicseffect.h \
   /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/qgridlayout.h \
   /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/qgroupbox.h \
   /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/qheaderview.h \
@@ -2485,6 +2496,8 @@ examples/CMakeFiles/VisionInspector.dir/VisionInspector_autogen/mocs_compilation
   /Users/yuekuoming/code/VisionPostProcess/include/Annotator.h \
   /Users/yuekuoming/code/VisionPostProcess/include/Counter.h \
   /Users/yuekuoming/code/VisionPostProcess/include/Detection.h \
+  /Users/yuekuoming/code/VisionPostProcess/include/DetectionsSmoother.h \
+  /Users/yuekuoming/code/VisionPostProcess/include/FPSMonitor.h \
   /Users/yuekuoming/code/VisionPostProcess/include/Logger.h \
   /Users/yuekuoming/code/VisionPostProcess/include/Tracker.h \
   /opt/homebrew/Cellar/opencv/4.13.0_15/include/opencv4/opencv2/imgproc/segmentation.hpp \
@@ -2601,6 +2614,7 @@ examples/CMakeFiles/VisionInspector.dir/VisionInspector_autogen/mocs_compilation
   /opt/homebrew/opt/qt/include/QtCore/q20memory.h \
   /opt/homebrew/opt/qt/include/QtCore/q20type_traits.h \
   /opt/homebrew/opt/qt/include/QtCore/q23utility.h \
+  /opt/homebrew/opt/qt/include/QtCore/qabstractanimation.h \
   /opt/homebrew/opt/qt/include/QtCore/qabstractitemmodel.h \
   /opt/homebrew/opt/qt/include/QtCore/qalgorithms.h \
   /opt/homebrew/opt/qt/include/QtCore/qanystringview.h \
@@ -2635,6 +2649,7 @@ examples/CMakeFiles/VisionInspector.dir/VisionInspector_autogen/mocs_compilation
   /opt/homebrew/opt/qt/include/QtCore/qdatastream.h \
   /opt/homebrew/opt/qt/include/QtCore/qdatetime.h \
   /opt/homebrew/opt/qt/include/QtCore/qdebug.h \
+  /opt/homebrew/opt/qt/include/QtCore/qeasingcurve.h \
   /opt/homebrew/opt/qt/include/QtCore/qendian.h \
   /opt/homebrew/opt/qt/include/QtCore/qexceptionhandling.h \
   /opt/homebrew/opt/qt/include/QtCore/qfiledevice.h \
@@ -2725,6 +2740,7 @@ examples/CMakeFiles/VisionInspector.dir/VisionInspector_autogen/mocs_compilation
   /opt/homebrew/opt/qt/include/QtCore/qutf8stringview.h \
   /opt/homebrew/opt/qt/include/QtCore/quuid.h \
   /opt/homebrew/opt/qt/include/QtCore/qvariant.h \
+  /opt/homebrew/opt/qt/include/QtCore/qvariantanimation.h \
   /opt/homebrew/opt/qt/include/QtCore/qvarlengtharray.h \
   /opt/homebrew/opt/qt/include/QtCore/qversiontagging.h \
   /opt/homebrew/opt/qt/include/QtCore/qxptype_traits.h \
@@ -2783,11 +2799,14 @@ examples/CMakeFiles/VisionInspector.dir/VisionInspector_autogen/mocs_compilation
   /opt/homebrew/opt/qt/lib/QtCore.framework/Headers/QFile \
   /opt/homebrew/opt/qt/lib/QtCore.framework/Headers/QJsonDocument \
   /opt/homebrew/opt/qt/lib/QtCore.framework/Headers/QJsonObject \
+  /opt/homebrew/opt/qt/lib/QtCore.framework/Headers/QPropertyAnimation \
   /opt/homebrew/opt/qt/lib/QtCore.framework/Headers/QTimer \
   /opt/homebrew/opt/qt/lib/QtCore.framework/Headers/qfile.h \
   /opt/homebrew/opt/qt/lib/QtCore.framework/Headers/qjsondocument.h \
   /opt/homebrew/opt/qt/lib/QtCore.framework/Headers/qjsonobject.h \
+  /opt/homebrew/opt/qt/lib/QtCore.framework/Headers/qpropertyanimation.h \
   /opt/homebrew/opt/qt/lib/QtCore.framework/Headers/qtimer.h \
+  /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/QCheckBox \
   /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/QComboBox \
   /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/QGroupBox \
   /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/QLabel \
@@ -2798,6 +2817,7 @@ examples/CMakeFiles/VisionInspector.dir/VisionInspector_autogen/mocs_compilation
   /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/QScrollArea \
   /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/QStatusBar \
   /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/QTableWidget \
+  /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/qcheckbox.h \
   /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/qcombobox.h \
   /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/qgroupbox.h \
   /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/qlabel.h \
@@ -2838,6 +2858,8 @@ examples/VisionInspector_autogen/EWIEGA46WW/moc_VisionInspector.cpp:
 
 /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/qgridlayout.h:
 
+/opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/qgraphicseffect.h:
+
 /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/qboxlayout.h:
 
 /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/qapplication.h:
@@ -2845,8 +2867,6 @@ examples/VisionInspector_autogen/EWIEGA46WW/moc_VisionInspector.cpp:
 /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/QVBoxLayout:
 
 /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/QToolBar:
-
-/opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/QTableWidget:
 
 /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/QStyleFactory:
 
@@ -2866,6 +2886,8 @@ examples/VisionInspector_autogen/EWIEGA46WW/moc_VisionInspector.cpp:
 
 /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/QGroupBox:
 
+/opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/QCheckBox:
+
 /opt/homebrew/opt/qt/lib/QtGui.framework/Headers/QWheelEvent:
 
 /opt/homebrew/opt/qt/lib/QtGui.framework/Headers/QResizeEvent:
@@ -2878,6 +2900,10 @@ examples/VisionInspector_autogen/EWIEGA46WW/moc_VisionInspector.cpp:
 
 /opt/homebrew/opt/qt/lib/QtCore.framework/Headers/qtextstream.h:
 
+/opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/QTableWidget:
+
+/opt/homebrew/opt/qt/lib/QtCore.framework/Headers/qpropertyanimation.h:
+
 /opt/homebrew/opt/qt/lib/QtCore.framework/Headers/qjsonobject.h:
 
 /opt/homebrew/opt/qt/lib/QtCore.framework/Headers/qjsondocument.h:
@@ -2885,6 +2911,8 @@ examples/VisionInspector_autogen/EWIEGA46WW/moc_VisionInspector.cpp:
 /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/QFileDialog:
 
 /opt/homebrew/opt/qt/lib/QtCore.framework/Headers/qfile.h:
+
+/opt/homebrew/opt/qt/lib/QtCore.framework/Headers/QPropertyAnimation:
 
 /opt/homebrew/opt/qt/lib/QtCore.framework/Headers/QFileInfo:
 
@@ -2943,6 +2971,8 @@ examples/VisionInspector_autogen/EWIEGA46WW/moc_VisionInspector.cpp:
 /opt/homebrew/opt/qt/include/QtCore/qyieldcpu.h:
 
 /opt/homebrew/opt/qt/include/QtCore/qversiontagging.h:
+
+/opt/homebrew/opt/qt/include/QtCore/qvariantanimation.h:
 
 /opt/homebrew/opt/qt/include/QtCore/qvariant.h:
 
@@ -3039,6 +3069,8 @@ examples/VisionInspector_autogen/EWIEGA46WW/moc_VisionInspector.cpp:
 /opt/homebrew/opt/qt/include/QtCore/qeventloop.h:
 
 /opt/homebrew/opt/qt/include/QtCore/qelapsedtimer.h:
+
+/opt/homebrew/opt/qt/include/QtCore/qeasingcurve.h:
 
 /opt/homebrew/opt/qt/include/QtCore/qdir.h:
 
@@ -3259,6 +3291,8 @@ examples/VisionInspector_autogen/mocs_compilation.cpp:
 /opt/homebrew/Cellar/opencv/4.13.0_15/include/opencv4/opencv2/imgproc/segmentation.hpp:
 
 /Users/yuekuoming/code/VisionPostProcess/include/Logger.h:
+
+/Users/yuekuoming/code/VisionPostProcess/include/DetectionsSmoother.h:
 
 /Users/yuekuoming/code/VisionPostProcess/include/Counter.h:
 
@@ -4754,6 +4788,8 @@ examples/VisionInspector_autogen/mocs_compilation.cpp:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__bit/countl.h:
 
+/opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/qcheckbox.h:
+
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__algorithm/max_element.h:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__iterator/ostreambuf_iterator.h:
@@ -4843,6 +4879,8 @@ examples/VisionInspector_autogen/mocs_compilation.cpp:
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__atomic/aliases.h:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__algorithm/ranges_partition_copy.h:
+
+/opt/homebrew/opt/qt/include/QtCore/qabstractanimation.h:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__concepts/regular.h:
 
@@ -5370,6 +5408,8 @@ examples/VisionInspector_autogen/mocs_compilation.cpp:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__algorithm/pstl_any_all_none_of.h:
 
+/Users/yuekuoming/code/VisionPostProcess/include/FPSMonitor.h:
+
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/unistd.h:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__algorithm/ranges_max.h:
@@ -5663,6 +5703,8 @@ examples/VisionInspector_autogen/mocs_compilation.cpp:
 /opt/homebrew/opt/qt/include/QtCore/QObject:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__iterator/iter_move.h:
+
+/opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/QGraphicsOpacityEffect:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__filesystem/path_iterator.h:
 

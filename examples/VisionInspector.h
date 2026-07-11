@@ -22,6 +22,10 @@
 #include "Counter.h"
 #include "Tracker.h"
 #include "Logger.h"
+#include "FPSMonitor.h"
+#include "DetectionsSmoother.h"
+#include <QCheckBox>
+#include <QPropertyAnimation>
 #include <memory>
 
 using namespace vpp;  // 使用vpp命名空间
@@ -89,6 +93,7 @@ private slots:
     void onModeChanged(int index);
     void onEmergencyStop();
     void onLanguageChanged();
+    void onTrackerChanged(int index);
 
 protected:
     void mousePressEvent(QMouseEvent* event) override;
@@ -111,6 +116,10 @@ private:
     QComboBox* modeCombo_;
     QComboBox* annotatorCombo_;
     QPushButton* clearZoneBtn_;
+    QGroupBox* trackerGroup_;
+    QComboBox* trackerCombo_;
+    QGroupBox* smootherGroup_;
+    QCheckBox* smootherCheck_;
 
     // UI元素 - 中心区
     QLabel* imageLabel_;
@@ -159,8 +168,10 @@ private:
 
     // 检测数据
     Detections currentDetections_;
-    IoUTracker tracker_;
+    std::unique_ptr<ITracker> tracker_;
     ZoneManager zoneManager_;
+    FPSMonitor fpsMonitor_;
+    DetectionsSmoother smoother_;
 
     // 区域绘制
     std::vector<cv::Point> currentPolygon_;
@@ -175,6 +186,9 @@ private:
     bool dragging_;           // 是否正在拖拽
     QPoint lastDragPos_;      // 上次拖拽位置
     bool showCrosshair_;     // 是否显示十字线
+
+    // E-STOP脉动动画
+    QPropertyAnimation* estopAnimation_;
 
     // 方法
     void setupUI();

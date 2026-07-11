@@ -7,6 +7,13 @@ tests/test_fps_monitor_autogen/timestamp: /Applications/CMake.app/Contents/bin/c
   /Users/yuekuoming/code/VisionPostProcess/tests/CMakeLists.txt \
   /Users/yuekuoming/code/VisionPostProcess/tests/test_fps_monitor.cpp \
   /opt/homebrew/opt/opencv/lib/cmake/opencv4/OpenCVConfig-version.cmake \
+  /opt/homebrew/opt/opencv/lib/cmake/opencv4/OpenCVConfig.cmake \
+  /Applications/CMake.app/Contents/bin/cmake \
+  /Applications/CMake.app/Contents/share/cmake-3.31/Modules/FindPackageHandleStandardArgs.cmake \
+  /Applications/CMake.app/Contents/share/cmake-3.31/Modules/FindPackageMessage.cmake \
+  /Users/yuekuoming/code/VisionPostProcess/tests/CMakeLists.txt \
+  /Users/yuekuoming/code/VisionPostProcess/tests/test_fps_monitor.cpp \
+  /opt/homebrew/opt/opencv/lib/cmake/opencv4/OpenCVConfig-version.cmake \
   /opt/homebrew/opt/opencv/lib/cmake/opencv4/OpenCVConfig.cmake
 
 
