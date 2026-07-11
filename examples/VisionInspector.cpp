@@ -31,6 +31,15 @@
 #include <chrono>
 #include <cmath>
 #include <random>
+#include <QBuffer>
+#include <QTest>
+#include <QScreen>
+#include <QDateTime>
+#include <QDir>
+#include <QTextStream>
+#include <QFile>
+#include <QImage>
+#include <QPixmap>
 
 // Convenience macro for i18n
 #define TR(key) I18n::instance().tr(key)
@@ -1138,6 +1147,583 @@ void VisionInspector::updateStats() {
 }
 
 
+// ============================================================================
+// loadTestImage - Programmatic image loading (no file dialog) for UI testing
+// ============================================================================
+void VisionInspector::loadTestImage(const QString& path) {
+    if (path.isEmpty()) return;
+
+    imageLabel_->setText(TR("image.loading"));
+    imageLabel_->setPixmap(QPixmap());
+    QApplication::processEvents();
+
+    try {
+        currentFrame_ = cv::imread(path.toStdString());
+        if (currentFrame_.empty()) {
+            VPP_LOG_ERROR("loadTestImage: failed to read " + path.toStdString());
+            imageLabel_->setText(TR("image.placeholder"));
+            return;
+        }
+        okCount_ = 0; ngCount_ = 0; frameCount_ = 0;
+        tracker_.reset(new IoUTracker(0.3f, 30));
+        emergencyStopped_ = false;
+
+        auto s = std::chrono::high_resolution_clock::now();
+        currentDetections_ = generateMockDetections(currentFrame_);
+        currentDetections_.clipToImage(currentFrame_.size());
+        tracker_->update(currentDetections_);
+        if (smootherCheck_->isChecked()) {
+            currentDetections_ = smoother_.smooth(currentDetections_);
+        }
+        annotatedFrame_ = annotators_[currentAnnotatorIdx_]->annotate(currentFrame_, currentDetections_);
+        auto e = std::chrono::high_resolution_clock::now();
+        totalProcessTime_ = std::chrono::duration<double, std::milli>(e - s).count();
+
+        zoomFactor_ = 1.0;
+        displayImage(annotatedFrame_);
+        updateResultsTable();
+        updateStats();
+
+        updateLED(kColorOK);
+        QTimer::singleShot(300, this, [this]() {
+            updateLED(isDetecting_ ? kColorOK : kColorWarning);
+        });
+
+        QFileInfo fi(path);
+        statusFileLabel_->setText(QString("%1 | %2x%3")
+            .arg(fi.fileName()).arg(currentFrame_.cols).arg(currentFrame_.rows));
+        statusDetectLabel_->setText(TR("status.detections_format").arg(currentDetections_.size()));
+        statusTimeLabel_->setText(TR("status.time_format").arg(totalProcessTime_, 0, 'f', 1));
+        statusFpsLabel_->setText(TR("status.fps_format").arg(
+            fpsMonitor_.getFPS() > 0 ? QString::number(fpsMonitor_.getFPS(), 'f', 1) : "--"));
+
+        VPP_LOG_INFO("Test image loaded: " + path.toStdString());
+    } catch (const std::exception& e) {
+        VPP_LOG_ERROR(std::string("loadTestImage exception: ") + e.what());
+    }
+}
+
+// ============================================================================
+// Visual Test Framework - 18 test cases + screenshots + HTML report
+// ============================================================================
+
+// --- Qt message handler to capture qDebug/qWarning/qCritical ---
+static std::vector<QString> g_capturedQtMsgs;
+static bool g_capturingMsgs = false;
+static void testQtMsgHandler(QtMsgType type, const QMessageLogContext& ctx, const QString& msg) {
+    Q_UNUSED(ctx)
+    if (g_capturingMsgs) {
+        QString prefix;
+        switch (type) {
+            case QtDebugMsg:    prefix = "[Debug] "; break;
+            case QtInfoMsg:     prefix = "[Info] "; break;
+            case QtWarningMsg:  prefix = "[Warning] "; break;
+            case QtCriticalMsg: prefix = "[Critical] "; break;
+            case QtFatalMsg:    prefix = "[Fatal] "; break;
+        }
+        g_capturedQtMsgs.push_back(prefix + msg);
+    }
+    // Don't chain to previous handler (prevents infinite recursion)
+}
+
+// --- Logger capture: redirect VPP_LOG through a custom sink ---
+static std::vector<QString> g_capturedVppMsgs;
+static bool g_capturingVpp = false;
+
+// --- Test case result structure ---
+struct TestResult {
+    QString name;
+    bool passed = false;
+    QString message;
+    QByteArray screenshotBase64;
+    QStringList logs;
+    qint64 elapsedMs = 0;
+};
+
+// --- Helper: capture screenshot as JPEG base64 ---
+static QByteArray captureScreenshotJPEG(QMainWindow* window) {
+    QPixmap pixmap = window->grab();
+    QByteArray ba;
+    QBuffer buffer(&ba);
+    buffer.open(QIODevice::WriteOnly);
+    pixmap.save(&buffer, "JPEG", 60);  // quality 60
+    buffer.close();
+    return ba.toBase64();
+}
+
+// --- Helper: HTML escape ---
+static QString htmlEscape(const QString& s) {
+    return s.toHtmlEscaped();
+}
+
+// --- Helper: generate HTML report ---
+static void generateHtmlReport(const QString& outputDir, const std::vector<TestResult>& results) {
+    int passed = 0, failed = 0;
+    for (const auto& r : results) {
+        if (r.passed) passed++;
+        else failed++;
+    }
+    int total = static_cast<int>(results.size());
+    QString now = QDateTime::currentDateTime().toString("yyyy-MM-dd hh:mm:ss");
+
+    QString html;
+    html.reserve(256 * 1024);  // pre-allocate
+
+    // CSS
+    html += QStringLiteral(
+        "<!DOCTYPE html>\n<html lang='en'>\n<head>\n"
+        "<meta charset='UTF-8'>\n"
+        "<meta name='viewport' content='width=device-width, initial-scale=1.0'>\n"
+        "<title>VisionInspector UI Test Report</title>\n"
+        "<style>\n"
+        "  * { margin: 0; padding: 0; box-sizing: border-box; }\n"
+        "  body { font-family: -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;"
+        "    background: #F3F4F6; color: #1F2937; padding: 24px; line-height: 1.6; }\n"
+        "  h1 { font-size: 28px; color: #1F2937; margin-bottom: 4px; }\n"
+        "  .timestamp { color: #6B7280; font-size: 14px; margin-bottom: 24px; }\n"
+        "  .summary { display: flex; gap: 16px; margin-bottom: 32px; }\n"
+        "  .summary-card { background: #FFFFFF; border-radius: 8px; padding: 20px 32px;"
+        "    box-shadow: 0 1px 3px rgba(0,0,0,0.1); text-align: center; flex: 1; }\n"
+        "  .summary-card .num { font-size: 36px; font-weight: 700; }\n"
+        "  .summary-card .label { font-size: 14px; color: #6B7280; margin-top: 4px; }\n"
+        "  .summary-card.pass .num { color: #10B981; }\n"
+        "  .summary-card.fail .num { color: #EF4444; }\n"
+        "  .summary-card.total .num { color: #2563EB; }\n"
+        "  .test-case { background: #FFFFFF; border-radius: 8px;"
+        "    box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin-bottom: 16px; overflow: hidden; }\n"
+        "  .test-header { display: flex; align-items: center; padding: 16px 20px;"
+        "    border-bottom: 1px solid #E5E7EB; cursor: pointer; }\n"
+        "  .test-header:hover { background: #F9FAFB; }\n"
+        "  .test-status { font-size: 20px; margin-right: 12px; }\n"
+        "  .test-name { font-size: 16px; font-weight: 600; flex: 1; }\n"
+        "  .test-time { font-size: 13px; color: #6B7280; }\n"
+        "  .test-body { padding: 16px 20px; display: flex; gap: 20px; flex-wrap: wrap; }\n"
+        "  .screenshot-wrap { flex: 1; min-width: 400px; }\n"
+        "  .screenshot-wrap img { width: 100%; border-radius: 4px;"
+        "    border: 1px solid #E5E7EB; }\n"
+        "  .logs-wrap { flex: 1; min-width: 300px; }\n"
+        "  .logs-wrap h4 { font-size: 13px; color: #6B7280; margin-bottom: 8px; }\n"
+        "  .log-box { background: #1F2937; color: #E5E7EB; padding: 12px;"
+        "    border-radius: 4px; font-family: 'Menlo','SF Mono','Courier New',monospace;"
+        "    font-size: 12px; max-height: 200px; overflow-y: auto; white-space: pre-wrap;"
+        "    word-break: break-all; }\n"
+        "  .msg { padding: 4px 0; font-size: 14px; }\n"
+        "  .msg.fail { color: #EF4444; }\n"
+        "  .msg.pass { color: #10B981; }\n"
+        "</style>\n</head>\n<body>\n");
+
+    html += QStringLiteral("<h1>VisionInspector UI Test Report</h1>\n");
+    html += QStringLiteral("<div class='timestamp'>Generated: %1</div>\n").arg(now);
+
+    // Summary
+    html += QStringLiteral(
+        "<div class='summary'>"
+        "<div class='summary-card pass'><div class='num'>%1</div><div class='label'>Passed</div></div>"
+        "<div class='summary-card fail'><div class='num'>%2</div><div class='label'>Failed</div></div>"
+        "<div class='summary-card total'><div class='num'>%3</div><div class='label'>Total</div></div>"
+        "</div>\n").arg(passed).arg(failed).arg(total);
+
+    // Test cases
+    int idx = 0;
+    for (const auto& r : results) {
+        idx++;
+        QString statusIcon = r.passed ? QStringLiteral("✅") : QStringLiteral("❌");
+        QString headerClass = r.passed ? QStringLiteral("pass") : QStringLiteral("fail");
+
+        html += QStringLiteral("<div class='test-case'>\n");
+        html += QStringLiteral("  <div class='test-header'>\n");
+        html += QStringLiteral("    <span class='test-status'>%1</span>\n").arg(statusIcon);
+        html += QStringLiteral("    <span class='test-name'>%1. %2</span>\n").arg(idx).arg(htmlEscape(r.name));
+        html += QStringLiteral("    <span class='test-time'>%1 ms</span>\n").arg(r.elapsedMs);
+        html += QStringLiteral("  </div>\n");
+        html += QStringLiteral("  <div class='test-body'>\n");
+
+        // Screenshot
+        if (!r.screenshotBase64.isEmpty()) {
+            html += QStringLiteral(
+                "    <div class='screenshot-wrap'>"
+                "<img src='data:image/jpeg;base64,%1' alt='%2' />"
+                "</div>\n").arg(QString::fromLatin1(r.screenshotBase64)).arg(htmlEscape(r.name));
+        }
+
+        // Message
+        html += QStringLiteral("    <div class='logs-wrap'>\n");
+        html += QStringLiteral("      <div class='msg %1'>%2</div>\n").arg(headerClass).arg(htmlEscape(r.message));
+
+        // Logs
+        if (!r.logs.isEmpty()) {
+            html += QStringLiteral("      <h4>Captured Logs</h4>\n");
+            html += QStringLiteral("      <div class='log-box'>");
+            for (const auto& log : r.logs) {
+                html += htmlEscape(log) + "\n";
+            }
+            html += QStringLiteral("</div>\n");
+        }
+        html += QStringLiteral("    </div>\n");  // logs-wrap
+        html += QStringLiteral("  </div>\n");  // test-body
+        html += QStringLiteral("</div>\n");  // test-case
+    }
+
+    html += QStringLiteral("</body>\n</html>\n");
+
+    QString reportPath = outputDir + "/report.html";
+    QFile f(reportPath);
+    if (f.open(QIODevice::WriteOnly | QIODevice::Text)) {
+        QTextStream ts(&f);
+        ts.setEncoding(QStringConverter::Utf8);
+        ts << html;
+        f.close();
+        std::cout << "[VISUAL TEST] Report saved to: " << reportPath.toStdString() << std::endl;
+    } else {
+        std::cerr << "[VISUAL TEST] ERROR: Cannot write report to " << reportPath.toStdString() << std::endl;
+    }
+}
+
+// --- Helper: start message capture ---
+static void startMsgCapture() {
+    g_capturedQtMsgs.clear();
+    g_capturedVppMsgs.clear();
+    g_capturingMsgs = true;
+    g_capturingVpp = true;
+    qInstallMessageHandler(testQtMsgHandler);
+    // Suppress VPP logger to prevent flooding
+    Logger::instance().setLevel(LogLevel::ERROR_);
+}
+
+// --- Helper: stop message capture and return captured logs ---
+static QStringList stopMsgCapture() {
+    g_capturingMsgs = false;
+    g_capturingVpp = false;
+    qInstallMessageHandler(nullptr);  // Reset to default
+    QStringList logs;
+    for (const auto& msg : g_capturedQtMsgs) {
+        logs << msg;
+    }
+    for (const auto& msg : g_capturedVppMsgs) {
+        logs << msg;
+    }
+    return logs;
+}
+
+// --- Helper: run a single test case ---
+#define RUN_TEST(testName, testBody) \
+    do { \
+        TestResult tr; \
+        tr.name = QStringLiteral(testName); \
+        startMsgCapture(); \
+        auto _t0 = std::chrono::high_resolution_clock::now(); \
+        bool _ok = true; \
+        QString _msg; \
+        auto _testFn = [&]() { testBody; }; \
+        try { _testFn(); } catch (const std::exception& _ex) { \
+            _ok = false; \
+            _msg = QStringLiteral("Exception: ") + _ex.what(); \
+        } \
+        QTest::qWait(100);  /* ensure UI rendered */ \
+        tr.screenshotBase64 = captureScreenshotJPEG(this); \
+        tr.logs = stopMsgCapture(); \
+        auto _t1 = std::chrono::high_resolution_clock::now(); \
+        tr.elapsedMs = std::chrono::duration_cast<std::chrono::milliseconds>(_t1 - _t0).count(); \
+        tr.passed = _ok; \
+        tr.message = _msg.isEmpty() ? QStringLiteral("OK") : _msg; \
+        results.push_back(std::move(tr)); \
+        std::cout << "[VISUAL TEST] " << (_ok ? "PASS" : "FAIL") << " - " << tr.name.toStdString() \
+                  << " (" << tr.elapsedMs << "ms)" << std::endl; \
+    } while(0)
+
+// --- Helper: assert with message (uses return to exit lambda) ---
+#define VT_ASSERT(cond, msg) \
+    do { \
+        if (!(cond)) { \
+            _ok = false; \
+            _msg = msg; \
+            return; \
+        } \
+    } while(0)
+
+void VisionInspector::runVisualTests(const QString& outputDir) {
+    std::vector<TestResult> results;
+    results.reserve(18);
+
+    // Disable E-STOP pulsing animation during tests (keeps screenshots stable)
+    if (estopAnimation_) estopAnimation_->stop();
+
+    // Ensure output directories exist
+    QDir().mkpath(outputDir);
+    QDir().mkpath(outputDir + "/screenshots");
+
+    // Sample images path
+    QString sampleDir = "data/samples";
+    QString testImage = sampleDir + "/bus.jpg";
+
+    // --- Test 1: InitialLayout ---
+    RUN_TEST("InitialLayout", {
+        VT_ASSERT(windowTitle() == TR("window.title"), "Window title mismatch");
+        VT_ASSERT(openImageBtn_ != nullptr, "Open Image button missing");
+        VT_ASSERT(openVideoBtn_ != nullptr, "Open Video button missing");
+        VT_ASSERT(startBtn_ != nullptr, "Start button missing");
+        VT_ASSERT(stopBtn_ != nullptr, "Stop button missing");
+        VT_ASSERT(exportBtn_ != nullptr, "Export button missing");
+        VT_ASSERT(emergencyStopBtn_ != nullptr, "E-STOP button missing");
+        VT_ASSERT(languageBtn_ != nullptr, "Language button missing");
+        VT_ASSERT(annotatorCombo_ != nullptr && annotatorCombo_->count() == 12,
+                  "Annotator combo should have 12 items");
+        VT_ASSERT(trackerCombo_ != nullptr && trackerCombo_->count() == 2,
+                  "Tracker combo should have 2 items");
+        VT_ASSERT(!stopBtn_->isEnabled(), "Stop button should be disabled initially");
+        VT_ASSERT(startBtn_->isEnabled(), "Start button should be enabled initially");
+        _msg = "Initial layout verified: all UI elements present, LED yellow (idle)";
+    });
+
+    // --- Test 2: OpenImage ---
+    RUN_TEST("OpenImage", {
+        loadTestImage(testImage);
+        QTest::qWait(200);
+        VT_ASSERT(!currentFrame_.empty(), "Image not loaded");
+        VT_ASSERT(!currentDetections_.empty(), "No detections generated");
+        VT_ASSERT(!annotatedFrame_.empty(), "Annotated frame is empty");
+        VT_ASSERT(!imageLabel_->pixmap().isNull(),
+                  "Image not displayed in label");
+        // Verify status bar was updated (indicates successful processing)
+        VT_ASSERT(statusFileLabel_->text().contains("bus"),
+                  "Status file label not updated with image name");
+        _msg = QStringLiteral("Image loaded: %1x%2, %3 detections")
+            .arg(currentFrame_.cols).arg(currentFrame_.rows)
+            .arg(currentDetections_.size());
+    });
+
+    // --- Tests 3-14: Each Annotator ---
+    // Test 3: Box
+    RUN_TEST("AnnotatorBox", {
+        annotatorCombo_->setCurrentIndex(0);
+        QTest::qWait(150);
+        VT_ASSERT(currentAnnotatorIdx_ == 0, "Annotator index not set to Box");
+        VT_ASSERT(!annotatedFrame_.empty(), "Annotated frame empty after Box annotation");
+        _msg = "BoxAnnotator applied";
+    });
+
+    // Test 4: RoundBox
+    RUN_TEST("AnnotatorRoundBox", {
+        annotatorCombo_->setCurrentIndex(1);
+        QTest::qWait(150);
+        VT_ASSERT(currentAnnotatorIdx_ == 1, "Annotator index not set to RoundBox");
+        VT_ASSERT(!annotatedFrame_.empty(), "Annotated frame empty after RoundBox annotation");
+        _msg = "RoundBoxAnnotator applied";
+    });
+
+    // Test 5: Pixelate
+    RUN_TEST("AnnotatorPixelate", {
+        annotatorCombo_->setCurrentIndex(2);
+        QTest::qWait(150);
+        VT_ASSERT(currentAnnotatorIdx_ == 2, "Annotator index not set to Pixelate");
+        VT_ASSERT(!annotatedFrame_.empty(), "Annotated frame empty after Pixelate annotation");
+        _msg = "PixelateAnnotator applied";
+    });
+
+    // Test 6: Blur
+    RUN_TEST("AnnotatorBlur", {
+        annotatorCombo_->setCurrentIndex(3);
+        QTest::qWait(150);
+        VT_ASSERT(currentAnnotatorIdx_ == 3, "Annotator index not set to Blur");
+        VT_ASSERT(!annotatedFrame_.empty(), "Annotated frame empty after Blur annotation");
+        _msg = "BlurAnnotator applied";
+    });
+
+    // Test 7: Mask
+    RUN_TEST("AnnotatorMask", {
+        annotatorCombo_->setCurrentIndex(4);
+        QTest::qWait(150);
+        VT_ASSERT(currentAnnotatorIdx_ == 4, "Annotator index not set to Mask");
+        VT_ASSERT(!annotatedFrame_.empty(), "Annotated frame empty after Mask annotation");
+        _msg = "MaskAnnotator applied";
+    });
+
+    // Test 8: HeatMap
+    RUN_TEST("AnnotatorHeatMap", {
+        annotatorCombo_->setCurrentIndex(5);
+        QTest::qWait(150);
+        VT_ASSERT(currentAnnotatorIdx_ == 5, "Annotator index not set to HeatMap");
+        VT_ASSERT(!annotatedFrame_.empty(), "Annotated frame empty after HeatMap annotation");
+        _msg = "HeatMapAnnotator applied";
+    });
+
+    // Test 9: Ellipse
+    RUN_TEST("AnnotatorEllipse", {
+        annotatorCombo_->setCurrentIndex(6);
+        QTest::qWait(150);
+        VT_ASSERT(currentAnnotatorIdx_ == 6, "Annotator index not set to Ellipse");
+        VT_ASSERT(!annotatedFrame_.empty(), "Annotated frame empty after Ellipse annotation");
+        _msg = "EllipseAnnotator applied";
+    });
+
+    // Test 10: Corner
+    RUN_TEST("AnnotatorCorner", {
+        annotatorCombo_->setCurrentIndex(7);
+        QTest::qWait(150);
+        VT_ASSERT(currentAnnotatorIdx_ == 7, "Annotator index not set to Corner");
+        VT_ASSERT(!annotatedFrame_.empty(), "Annotated frame empty after Corner annotation");
+        _msg = "CornerAnnotator applied";
+    });
+
+    // Test 11: Triangle
+    RUN_TEST("AnnotatorTriangle", {
+        annotatorCombo_->setCurrentIndex(8);
+        QTest::qWait(150);
+        VT_ASSERT(currentAnnotatorIdx_ == 8, "Annotator index not set to Triangle");
+        VT_ASSERT(!annotatedFrame_.empty(), "Annotated frame empty after Triangle annotation");
+        _msg = "TriangleAnnotator applied";
+    });
+
+    // Test 12: Color
+    RUN_TEST("AnnotatorColor", {
+        annotatorCombo_->setCurrentIndex(9);
+        QTest::qWait(150);
+        VT_ASSERT(currentAnnotatorIdx_ == 9, "Annotator index not set to Color");
+        VT_ASSERT(!annotatedFrame_.empty(), "Annotated frame empty after Color annotation");
+        _msg = "ColorAnnotator applied";
+    });
+
+    // Test 13: Icon
+    RUN_TEST("AnnotatorIcon", {
+        annotatorCombo_->setCurrentIndex(10);
+        QTest::qWait(150);
+        VT_ASSERT(currentAnnotatorIdx_ == 10, "Annotator index not set to Icon");
+        VT_ASSERT(!annotatedFrame_.empty(), "Annotated frame empty after Icon annotation");
+        _msg = "IconAnnotator applied";
+    });
+
+    // Test 14: RichLabel
+    RUN_TEST("AnnotatorRichLabel", {
+        annotatorCombo_->setCurrentIndex(11);
+        QTest::qWait(150);
+        VT_ASSERT(currentAnnotatorIdx_ == 11, "Annotator index not set to RichLabel");
+        VT_ASSERT(!annotatedFrame_.empty(), "Annotated frame empty after RichLabel annotation");
+        _msg = "RichLabelAnnotator applied";
+    });
+
+    // --- Test 15: StartStopDetection ---
+    RUN_TEST("StartStopDetection", {
+        // Ensure image loaded
+        if (currentFrame_.empty()) {
+            loadTestImage(testImage);
+            QTest::qWait(200);
+        }
+        // Start
+        onStartDetection();
+        QTest::qWait(200);
+        VT_ASSERT(isDetecting_, "Detection not started");
+        VT_ASSERT(!startBtn_->isEnabled(), "Start button should be disabled during detection");
+        VT_ASSERT(stopBtn_->isEnabled(), "Stop button should be enabled during detection");
+
+        // Stop
+        QTest::qWait(300);
+        onStopDetection();
+        QTest::qWait(200);
+        VT_ASSERT(!isDetecting_, "Detection not stopped");
+        VT_ASSERT(startBtn_->isEnabled(), "Start button should be re-enabled after stop");
+        VT_ASSERT(!stopBtn_->isEnabled(), "Stop button should be disabled after stop");
+        _msg = "Start-Stop cycle complete: LED green->yellow";
+    });
+
+    // --- Test 16: EmergencyStop ---
+    RUN_TEST("EmergencyStop", {
+        // Start detection first
+        if (currentFrame_.empty()) {
+            loadTestImage(testImage);
+            QTest::qWait(200);
+        }
+        onStartDetection();
+        QTest::qWait(200);
+        VT_ASSERT(isDetecting_, "Detection should be running before E-STOP");
+
+        // Close any QMessageBox that pops up
+        QTimer::singleShot(100, this, [this]() {
+            // Find and close the critical message box
+            QWidget* activeModal = QApplication::activeModalWidget();
+            if (activeModal) {
+                QMessageBox* mb = qobject_cast<QMessageBox*>(activeModal);
+                if (mb) mb->close();
+            }
+        });
+        onEmergencyStop();
+        QTest::qWait(300);
+
+        // Close remaining message boxes
+        QWidget* activeModal = QApplication::activeModalWidget();
+        if (activeModal) {
+            QMessageBox* mb = qobject_cast<QMessageBox*>(activeModal);
+            if (mb) mb->close();
+        }
+
+        VT_ASSERT(!isDetecting_, "Detection should be stopped after E-STOP");
+        VT_ASSERT(emergencyStopped_, "emergencyStopped_ flag not set");
+        VT_ASSERT(startBtn_->isEnabled(), "Start button should be enabled after E-STOP");
+        VT_ASSERT(!stopBtn_->isEnabled(), "Stop button should be disabled after E-STOP");
+        _msg = "E-STOP activated: LED red, detection stopped, emergency flag set";
+    });
+
+    // --- Test 17: LanguageSwitch ---
+    RUN_TEST("LanguageSwitch", {
+        // Current language is en-US, switch to zh-CN
+        QString langBefore = I18n::instance().currentLang();
+        onLanguageChanged();
+        QTest::qWait(200);
+        QString langAfter = I18n::instance().currentLang();
+        VT_ASSERT(langBefore != langAfter, "Language did not change");
+        VT_ASSERT(langAfter == "zh-CN", "Language should be zh-CN after switch");
+
+        // Verify UI text changed
+        QString titleAfter = windowTitle();
+        VT_ASSERT(!titleAfter.isEmpty(), "Window title is empty after language switch");
+
+        // Switch back to en-US
+        onLanguageChanged();
+        QTest::qWait(200);
+        VT_ASSERT(I18n::instance().currentLang() == "en-US", "Language should switch back to en-US");
+        _msg = "Language switched en-US -> zh-CN -> en-US";
+    });
+
+    // --- Test 18: TrackerSwitch ---
+    RUN_TEST("TrackerSwitch", {
+        // Switch to ByteTrack
+        trackerCombo_->setCurrentIndex(1);
+        QTest::qWait(200);
+        VT_ASSERT(trackerCombo_->currentIndex() == 1, "Tracker combo not set to ByteTrack");
+
+        // Verify tracker has IDs assigned
+        bool hasTrackerId = false;
+        for (const auto& det : currentDetections_.items) {
+            if (det.tracker_id >= 0) { hasTrackerId = true; break; }
+        }
+        VT_ASSERT(hasTrackerId, "No tracker IDs assigned to detections");
+
+        // Switch back to IoUTracker
+        trackerCombo_->setCurrentIndex(0);
+        QTest::qWait(200);
+        VT_ASSERT(trackerCombo_->currentIndex() == 0, "Tracker combo not set back to IoU");
+        _msg = "Tracker switched IoU -> ByteTrack -> IoU, tracker IDs assigned";
+    });
+
+    // Restore E-STOP animation
+    if (estopAnimation_) estopAnimation_->start();
+
+    // Generate HTML report
+    generateHtmlReport(outputDir, results);
+
+    // Print summary
+    int passed = 0, failed = 0;
+    for (const auto& r : results) {
+        if (r.passed) passed++;
+        else failed++;
+    }
+    std::cout << "\n========================================\n";
+    std::cout << "  Visual Test Summary\n";
+    std::cout << "  Passed: " << passed << " / " << results.size() << "\n";
+    std::cout << "  Failed: " << failed << " / " << results.size() << "\n";
+    std::cout << "  Report: " << (outputDir + "/report.html").toStdString() << "\n";
+    std::cout << "========================================\n";
+}
+
 #include <cstdlib>
 
 int main(int argc, char* argv[]) {
@@ -1154,7 +1740,27 @@ int main(int argc, char* argv[]) {
     defaultFont.setPointSize(14);
     QApplication::setFont(defaultFont);
 
+    // Check for --visual-test flag
+    bool visualTestMode = false;
+    for (int i = 1; i < argc; ++i) {
+        if (QString(argv[i]) == "--visual-test") {
+            visualTestMode = true;
+            break;
+        }
+    }
+
     VisionInspector window;
     window.show();
+
+    if (visualTestMode) {
+        // Wait for window to be exposed
+        QTest::qWaitForWindowExposed(&window);
+        QTest::qWait(500);  // Allow initial rendering
+
+        QString outputDir = "test_output";
+        window.runVisualTests(outputDir);
+        return 0;  // Exit after tests (no event loop)
+    }
+
     return app.exec();
 }

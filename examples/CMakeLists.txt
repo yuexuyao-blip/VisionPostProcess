@@ -11,6 +11,7 @@ target_link_libraries(VisionInspector
     Qt${QT_VERSION_MAJOR}::Widgets
     Qt${QT_VERSION_MAJOR}::Core
     Qt${QT_VERSION_MAJOR}::Gui
+    Qt${QT_VERSION_MAJOR}::Test
     ${OpenCV_LIBS}
 )
 

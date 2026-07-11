@@ -4,3 +4,11 @@ build2/
 *.dylib
 *.app/
 .DS_Store
+.hermes/
+*.exe
+*.dll
+*.so
+*.a
+cmake_install.cmake
+CMakeCache.txt
+Makefile

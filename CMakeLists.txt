@@ -9,7 +9,7 @@ set(CMAKE_AUTOMOC ON)
 find_package(OpenCV REQUIRED)
 
 # Qt6 (可选，用于示例界面)
-find_package(Qt6 COMPONENTS Widgets Core Gui OPTIONAL_COMPONENTS)
+find_package(Qt6 COMPONENTS Widgets Core Gui Test)
 
 include_directories(${OpenCV_INCLUDE_DIRS} include)
 

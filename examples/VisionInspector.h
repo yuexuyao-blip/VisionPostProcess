@@ -81,6 +81,10 @@ public:
     explicit VisionInspector(QWidget* parent = nullptr);
     ~VisionInspector() override;
 
+    // For UI testing - exposes internals without changing behavior
+    void runVisualTests(const QString& outputDir);
+    void loadTestImage(const QString& path);  // Programmatic load, no dialog
+
 private slots:
     void onOpenImage();
     void onOpenVideo();
