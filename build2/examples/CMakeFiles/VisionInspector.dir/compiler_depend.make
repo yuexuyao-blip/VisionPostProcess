@@ -642,6 +642,12 @@ examples/CMakeFiles/VisionInspector.dir/VisionInspector.cpp.o: /Users/yuekuoming
   /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__ranges/view_interface.h \
   /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__split_buffer \
   /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__std_mbstate_t.h \
+  /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__stop_token/atomic_unique_lock.h \
+  /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__stop_token/intrusive_list_view.h \
+  /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__stop_token/intrusive_shared_ptr.h \
+  /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__stop_token/stop_source.h \
+  /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__stop_token/stop_state.h \
+  /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__stop_token/stop_token.h \
   /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__string/char_traits.h \
   /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__string/constexpr_c_functions.h \
   /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__string/extern_template_lists.h \
@@ -650,8 +656,12 @@ examples/CMakeFiles/VisionInspector.dir/VisionInspector.cpp.o: /Users/yuekuoming
   /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__system_error/error_code.h \
   /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__system_error/error_condition.h \
   /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__system_error/system_error.h \
+  /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__thread/formatter.h \
   /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__thread/id.h \
+  /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__thread/jthread.h \
   /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__thread/poll_with_backoff.h \
+  /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__thread/this_thread.h \
+  /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__thread/thread.h \
   /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__threading_support \
   /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__tree \
   /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__tuple/make_tuple_types.h \
@@ -860,6 +870,7 @@ examples/CMakeFiles/VisionInspector.dir/VisionInspector.cpp.o: /Users/yuekuoming
   /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/format \
   /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/forward_list \
   /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/functional \
+  /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/future \
   /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/initializer_list \
   /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/iomanip \
   /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/ios \
@@ -897,6 +908,7 @@ examples/CMakeFiles/VisionInspector.dir/VisionInspector.cpp.o: /Users/yuekuoming
   /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/string.h \
   /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/string_view \
   /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/system_error \
+  /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/thread \
   /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/tuple \
   /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/type_traits \
   /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/typeinfo \
@@ -1178,7 +1190,11 @@ examples/CMakeFiles/VisionInspector.dir/VisionInspector.cpp.o: /Users/yuekuoming
   /opt/homebrew/Cellar/opencv/4.13.0_15/include/opencv4/opencv2/video/background_segm.hpp \
   /opt/homebrew/Cellar/opencv/4.13.0_15/include/opencv4/opencv2/video/tracking.hpp \
   /opt/homebrew/Cellar/opencv/4.13.0_15/include/opencv4/opencv2/videoio.hpp \
+  /opt/homebrew/opt/qt/include/QtCore/QDebug \
+  /opt/homebrew/opt/qt/include/QtCore/QEvent \
   /opt/homebrew/opt/qt/include/QtCore/QList \
+  /opt/homebrew/opt/qt/include/QtCore/QMargins \
+  /opt/homebrew/opt/qt/include/QtCore/QMetaEnum \
   /opt/homebrew/opt/qt/include/QtCore/QObject \
   /opt/homebrew/opt/qt/include/QtCore/QRect \
   /opt/homebrew/opt/qt/include/QtCore/QSize \
@@ -1186,6 +1202,7 @@ examples/CMakeFiles/VisionInspector.dir/VisionInspector.cpp.o: /Users/yuekuoming
   /opt/homebrew/opt/qt/include/QtCore/q20functional.h \
   /opt/homebrew/opt/qt/include/QtCore/q20memory.h \
   /opt/homebrew/opt/qt/include/QtCore/q20type_traits.h \
+  /opt/homebrew/opt/qt/include/QtCore/q23functional.h \
   /opt/homebrew/opt/qt/include/QtCore/q23utility.h \
   /opt/homebrew/opt/qt/include/QtCore/qabstractanimation.h \
   /opt/homebrew/opt/qt/include/QtCore/qabstractitemmodel.h \
@@ -1200,12 +1217,15 @@ examples/CMakeFiles/VisionInspector.dir/VisionInspector.cpp.o: /Users/yuekuoming
   /opt/homebrew/opt/qt/include/QtCore/qbasicatomic.h \
   /opt/homebrew/opt/qt/include/QtCore/qbasictimer.h \
   /opt/homebrew/opt/qt/include/QtCore/qbindingstorage.h \
+  /opt/homebrew/opt/qt/include/QtCore/qbitarray.h \
   /opt/homebrew/opt/qt/include/QtCore/qbytearray.h \
   /opt/homebrew/opt/qt/include/QtCore/qbytearrayalgorithms.h \
   /opt/homebrew/opt/qt/include/QtCore/qbytearraylist.h \
   /opt/homebrew/opt/qt/include/QtCore/qbytearrayview.h \
   /opt/homebrew/opt/qt/include/QtCore/qcalendar.h \
+  /opt/homebrew/opt/qt/include/QtCore/qcborarray.h \
   /opt/homebrew/opt/qt/include/QtCore/qcborcommon.h \
+  /opt/homebrew/opt/qt/include/QtCore/qcbormap.h \
   /opt/homebrew/opt/qt/include/QtCore/qcborvalue.h \
   /opt/homebrew/opt/qt/include/QtCore/qchar.h \
   /opt/homebrew/opt/qt/include/QtCore/qcompare.h \
@@ -1261,6 +1281,7 @@ examples/CMakeFiles/VisionInspector.dir/VisionInspector.cpp.o: /Users/yuekuoming
   /opt/homebrew/opt/qt/include/QtCore/qmargins.h \
   /opt/homebrew/opt/qt/include/QtCore/qmath.h \
   /opt/homebrew/opt/qt/include/QtCore/qmetacontainer.h \
+  /opt/homebrew/opt/qt/include/QtCore/qmetaobject.h \
   /opt/homebrew/opt/qt/include/QtCore/qmetatype.h \
   /opt/homebrew/opt/qt/include/QtCore/qminmax.h \
   /opt/homebrew/opt/qt/include/QtCore/qnamespace.h \
@@ -1273,6 +1294,7 @@ examples/CMakeFiles/VisionInspector.dir/VisionInspector.cpp.o: /Users/yuekuoming
   /opt/homebrew/opt/qt/include/QtCore/qoverload.h \
   /opt/homebrew/opt/qt/include/QtCore/qpair.h \
   /opt/homebrew/opt/qt/include/QtCore/qpoint.h \
+  /opt/homebrew/opt/qt/include/QtCore/qpointer.h \
   /opt/homebrew/opt/qt/include/QtCore/qprocessordetection.h \
   /opt/homebrew/opt/qt/include/QtCore/qrect.h \
   /opt/homebrew/opt/qt/include/QtCore/qrefcount.h \
@@ -1306,8 +1328,11 @@ examples/CMakeFiles/VisionInspector.dir/VisionInspector.cpp.o: /Users/yuekuoming
   /opt/homebrew/opt/qt/include/QtCore/qtcore-config.h \
   /opt/homebrew/opt/qt/include/QtCore/qtcoreexports.h \
   /opt/homebrew/opt/qt/include/QtCore/qtdeprecationmarkers.h \
+  /opt/homebrew/opt/qt/include/QtCore/qtemporarydir.h \
   /opt/homebrew/opt/qt/include/QtCore/qtenvironmentvariables.h \
+  /opt/homebrew/opt/qt/include/QtCore/qtestsupport_core.h \
   /opt/homebrew/opt/qt/include/QtCore/qtextstream.h \
+  /opt/homebrew/opt/qt/include/QtCore/qthread.h \
   /opt/homebrew/opt/qt/include/QtCore/qtimezone.h \
   /opt/homebrew/opt/qt/include/QtCore/qtmetamacros.h \
   /opt/homebrew/opt/qt/include/QtCore/qtnoop.h \
@@ -1326,6 +1351,7 @@ examples/CMakeFiles/VisionInspector.dir/VisionInspector.cpp.o: /Users/yuekuoming
   /opt/homebrew/opt/qt/include/QtCore/qvariantanimation.h \
   /opt/homebrew/opt/qt/include/QtCore/qvarlengtharray.h \
   /opt/homebrew/opt/qt/include/QtCore/qversiontagging.h \
+  /opt/homebrew/opt/qt/include/QtCore/qxpfunctional.h \
   /opt/homebrew/opt/qt/include/QtCore/qxptype_traits.h \
   /opt/homebrew/opt/qt/include/QtCore/qyieldcpu.h \
   /opt/homebrew/opt/qt/include/QtGui/QTransform \
@@ -1334,6 +1360,7 @@ examples/CMakeFiles/VisionInspector.dir/VisionInspector.cpp.o: /Users/yuekuoming
   /opt/homebrew/opt/qt/include/QtGui/qbrush.h \
   /opt/homebrew/opt/qt/include/QtGui/qcolor.h \
   /opt/homebrew/opt/qt/include/QtGui/qcursor.h \
+  /opt/homebrew/opt/qt/include/QtGui/qevent.h \
   /opt/homebrew/opt/qt/include/QtGui/qeventpoint.h \
   /opt/homebrew/opt/qt/include/QtGui/qfont.h \
   /opt/homebrew/opt/qt/include/QtGui/qfontinfo.h \
@@ -1358,6 +1385,9 @@ examples/CMakeFiles/VisionInspector.dir/VisionInspector.cpp.o: /Users/yuekuoming
   /opt/homebrew/opt/qt/include/QtGui/qrgba64.h \
   /opt/homebrew/opt/qt/include/QtGui/qscreen.h \
   /opt/homebrew/opt/qt/include/QtGui/qscreen_platform.h \
+  /opt/homebrew/opt/qt/include/QtGui/qsurface.h \
+  /opt/homebrew/opt/qt/include/QtGui/qsurfaceformat.h \
+  /opt/homebrew/opt/qt/include/QtGui/qtestsupport_gui.h \
   /opt/homebrew/opt/qt/include/QtGui/qtextdocument.h \
   /opt/homebrew/opt/qt/include/QtGui/qtextoption.h \
   /opt/homebrew/opt/qt/include/QtGui/qtgui-config.h \
@@ -1366,14 +1396,36 @@ examples/CMakeFiles/VisionInspector.dir/VisionInspector.cpp.o: /Users/yuekuoming
   /opt/homebrew/opt/qt/include/QtGui/qtransform.h \
   /opt/homebrew/opt/qt/include/QtGui/qvalidator.h \
   /opt/homebrew/opt/qt/include/QtGui/qvector2d.h \
+  /opt/homebrew/opt/qt/include/QtGui/qvector3d.h \
+  /opt/homebrew/opt/qt/include/QtGui/qvector4d.h \
   /opt/homebrew/opt/qt/include/QtGui/qvectornd.h \
+  /opt/homebrew/opt/qt/include/QtGui/qwindow.h \
   /opt/homebrew/opt/qt/include/QtGui/qwindowdefs.h \
+  /opt/homebrew/opt/qt/include/QtTest/qbenchmark.h \
+  /opt/homebrew/opt/qt/include/QtTest/qbenchmarkmetric.h \
+  /opt/homebrew/opt/qt/include/QtTest/qtest.h \
+  /opt/homebrew/opt/qt/include/QtTest/qtest_gui.h \
+  /opt/homebrew/opt/qt/include/QtTest/qtest_widgets.h \
+  /opt/homebrew/opt/qt/include/QtTest/qtestassert.h \
+  /opt/homebrew/opt/qt/include/QtTest/qtestcase.h \
+  /opt/homebrew/opt/qt/include/QtTest/qtestdata.h \
+  /opt/homebrew/opt/qt/include/QtTest/qtestevent.h \
+  /opt/homebrew/opt/qt/include/QtTest/qtestkeyboard.h \
+  /opt/homebrew/opt/qt/include/QtTest/qtestmouse.h \
+  /opt/homebrew/opt/qt/include/QtTest/qtestspontaneevent.h \
+  /opt/homebrew/opt/qt/include/QtTest/qtestsystem.h \
+  /opt/homebrew/opt/qt/include/QtTest/qtesttouch.h \
+  /opt/homebrew/opt/qt/include/QtTest/qttestexports.h \
+  /opt/homebrew/opt/qt/include/QtTest/qttestglobal.h \
+  /opt/homebrew/opt/qt/include/QtTest/qttestlib-config.h \
+  /opt/homebrew/opt/qt/include/QtWidgets/QSizePolicy \
   /opt/homebrew/opt/qt/include/QtWidgets/qabstractbutton.h \
   /opt/homebrew/opt/qt/include/QtWidgets/qabstractitemdelegate.h \
   /opt/homebrew/opt/qt/include/QtWidgets/qabstractitemview.h \
   /opt/homebrew/opt/qt/include/QtWidgets/qabstractscrollarea.h \
   /opt/homebrew/opt/qt/include/QtWidgets/qabstractslider.h \
   /opt/homebrew/opt/qt/include/QtWidgets/qabstractspinbox.h \
+  /opt/homebrew/opt/qt/include/QtWidgets/qapplication.h \
   /opt/homebrew/opt/qt/include/QtWidgets/qboxlayout.h \
   /opt/homebrew/opt/qt/include/QtWidgets/qdialog.h \
   /opt/homebrew/opt/qt/include/QtWidgets/qdialogbuttonbox.h \
@@ -1390,10 +1442,14 @@ examples/CMakeFiles/VisionInspector.dir/VisionInspector.cpp.o: /Users/yuekuoming
   /opt/homebrew/opt/qt/include/QtWidgets/qtabbar.h \
   /opt/homebrew/opt/qt/include/QtWidgets/qtableview.h \
   /opt/homebrew/opt/qt/include/QtWidgets/qtabwidget.h \
+  /opt/homebrew/opt/qt/include/QtWidgets/qtestsupport_widgets.h \
   /opt/homebrew/opt/qt/include/QtWidgets/qtwidgets-config.h \
   /opt/homebrew/opt/qt/include/QtWidgets/qtwidgetsexports.h \
   /opt/homebrew/opt/qt/include/QtWidgets/qtwidgetsglobal.h \
   /opt/homebrew/opt/qt/include/QtWidgets/qwidget.h \
+  /opt/homebrew/opt/qt/lib/QtCore.framework/Headers/QBuffer \
+  /opt/homebrew/opt/qt/lib/QtCore.framework/Headers/QDateTime \
+  /opt/homebrew/opt/qt/lib/QtCore.framework/Headers/QDir \
   /opt/homebrew/opt/qt/lib/QtCore.framework/Headers/QFile \
   /opt/homebrew/opt/qt/lib/QtCore.framework/Headers/QFileInfo \
   /opt/homebrew/opt/qt/lib/QtCore.framework/Headers/QJsonDocument \
@@ -1401,6 +1457,9 @@ examples/CMakeFiles/VisionInspector.dir/VisionInspector.cpp.o: /Users/yuekuoming
   /opt/homebrew/opt/qt/lib/QtCore.framework/Headers/QPropertyAnimation \
   /opt/homebrew/opt/qt/lib/QtCore.framework/Headers/QTextStream \
   /opt/homebrew/opt/qt/lib/QtCore.framework/Headers/QTimer \
+  /opt/homebrew/opt/qt/lib/QtCore.framework/Headers/qbuffer.h \
+  /opt/homebrew/opt/qt/lib/QtCore.framework/Headers/qdatetime.h \
+  /opt/homebrew/opt/qt/lib/QtCore.framework/Headers/qdir.h \
   /opt/homebrew/opt/qt/lib/QtCore.framework/Headers/qfile.h \
   /opt/homebrew/opt/qt/lib/QtCore.framework/Headers/qfileinfo.h \
   /opt/homebrew/opt/qt/lib/QtCore.framework/Headers/qjsondocument.h \
@@ -1409,13 +1468,21 @@ examples/CMakeFiles/VisionInspector.dir/VisionInspector.cpp.o: /Users/yuekuoming
   /opt/homebrew/opt/qt/lib/QtCore.framework/Headers/qtextstream.h \
   /opt/homebrew/opt/qt/lib/QtCore.framework/Headers/qtimer.h \
   /opt/homebrew/opt/qt/lib/QtGui.framework/Headers/QFont \
+  /opt/homebrew/opt/qt/lib/QtGui.framework/Headers/QImage \
   /opt/homebrew/opt/qt/lib/QtGui.framework/Headers/QMouseEvent \
   /opt/homebrew/opt/qt/lib/QtGui.framework/Headers/QPainter \
+  /opt/homebrew/opt/qt/lib/QtGui.framework/Headers/QPixmap \
   /opt/homebrew/opt/qt/lib/QtGui.framework/Headers/QResizeEvent \
+  /opt/homebrew/opt/qt/lib/QtGui.framework/Headers/QScreen \
   /opt/homebrew/opt/qt/lib/QtGui.framework/Headers/QWheelEvent \
   /opt/homebrew/opt/qt/lib/QtGui.framework/Headers/qevent.h \
   /opt/homebrew/opt/qt/lib/QtGui.framework/Headers/qfont.h \
+  /opt/homebrew/opt/qt/lib/QtGui.framework/Headers/qimage.h \
   /opt/homebrew/opt/qt/lib/QtGui.framework/Headers/qpainter.h \
+  /opt/homebrew/opt/qt/lib/QtGui.framework/Headers/qpixmap.h \
+  /opt/homebrew/opt/qt/lib/QtGui.framework/Headers/qscreen.h \
+  /opt/homebrew/opt/qt/lib/QtTest.framework/Headers/QTest \
+  /opt/homebrew/opt/qt/lib/QtTest.framework/Headers/qtest.h \
   /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/QApplication \
   /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/QCheckBox \
   /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/QComboBox \
@@ -2888,9 +2955,15 @@ examples/VisionInspector_autogen/EWIEGA46WW/moc_VisionInspector.cpp:
 
 /opt/homebrew/opt/qt/lib/QtWidgets.framework/Headers/QCheckBox:
 
+/opt/homebrew/opt/qt/lib/QtGui.framework/Headers/qscreen.h:
+
+/opt/homebrew/opt/qt/lib/QtGui.framework/Headers/qpixmap.h:
+
 /opt/homebrew/opt/qt/lib/QtGui.framework/Headers/QWheelEvent:
 
 /opt/homebrew/opt/qt/lib/QtGui.framework/Headers/QResizeEvent:
+
+/opt/homebrew/opt/qt/lib/QtGui.framework/Headers/QPixmap:
 
 /opt/homebrew/opt/qt/lib/QtGui.framework/Headers/QMouseEvent:
 
@@ -2912,11 +2985,19 @@ examples/VisionInspector_autogen/EWIEGA46WW/moc_VisionInspector.cpp:
 
 /opt/homebrew/opt/qt/lib/QtCore.framework/Headers/qfile.h:
 
+/opt/homebrew/opt/qt/lib/QtCore.framework/Headers/qdir.h:
+
+/opt/homebrew/opt/qt/lib/QtCore.framework/Headers/qdatetime.h:
+
 /opt/homebrew/opt/qt/lib/QtCore.framework/Headers/QPropertyAnimation:
 
 /opt/homebrew/opt/qt/lib/QtCore.framework/Headers/QFileInfo:
 
+/opt/homebrew/opt/qt/lib/QtCore.framework/Headers/QDir:
+
 /opt/homebrew/opt/qt/include/QtWidgets/qtwidgets-config.h:
+
+/opt/homebrew/opt/qt/include/QtWidgets/qtestsupport_widgets.h:
 
 /opt/homebrew/opt/qt/include/QtWidgets/qtabwidget.h:
 
@@ -2930,9 +3011,29 @@ examples/VisionInspector_autogen/EWIEGA46WW/moc_VisionInspector.cpp:
 
 /opt/homebrew/opt/qt/include/QtWidgets/qdialog.h:
 
+/opt/homebrew/opt/qt/include/QtWidgets/qapplication.h:
+
 /opt/homebrew/opt/qt/include/QtWidgets/qabstractslider.h:
 
+/opt/homebrew/opt/qt/include/QtWidgets/QSizePolicy:
+
+/opt/homebrew/opt/qt/include/QtTest/qtestkeyboard.h:
+
+/opt/homebrew/opt/qt/include/QtTest/qtestcase.h:
+
+/opt/homebrew/opt/qt/include/QtTest/qtestassert.h:
+
+/opt/homebrew/opt/qt/include/QtTest/qtest_widgets.h:
+
+/opt/homebrew/opt/qt/include/QtTest/qtest_gui.h:
+
+/opt/homebrew/opt/qt/include/QtTest/qbenchmark.h:
+
 /opt/homebrew/opt/qt/include/QtGui/qvectornd.h:
+
+/opt/homebrew/opt/qt/include/QtGui/qvector4d.h:
+
+/opt/homebrew/opt/qt/include/QtGui/qvector3d.h:
 
 /opt/homebrew/opt/qt/include/QtGui/qvector2d.h:
 
@@ -2944,7 +3045,7 @@ examples/VisionInspector_autogen/EWIEGA46WW/moc_VisionInspector.cpp:
 
 /opt/homebrew/opt/qt/include/QtGui/qtextoption.h:
 
-/opt/homebrew/opt/qt/include/QtGui/qtextdocument.h:
+/opt/homebrew/opt/qt/include/QtGui/qsurface.h:
 
 /opt/homebrew/opt/qt/include/QtGui/qscreen_platform.h:
 
@@ -2988,7 +3089,11 @@ examples/VisionInspector_autogen/EWIEGA46WW/moc_VisionInspector.cpp:
 
 /opt/homebrew/opt/qt/include/QtCore/qtimezone.h:
 
+/opt/homebrew/opt/qt/include/QtTest/qttestexports.h:
+
 /opt/homebrew/opt/qt/include/QtCore/qtextstream.h:
+
+/opt/homebrew/opt/qt/include/QtCore/qtestsupport_core.h:
 
 /opt/homebrew/opt/qt/include/QtCore/qtcoreexports.h:
 
@@ -3026,11 +3131,15 @@ examples/VisionInspector_autogen/EWIEGA46WW/moc_VisionInspector.cpp:
 
 /opt/homebrew/opt/qt/include/QtCore/qprocessordetection.h:
 
+/opt/homebrew/opt/qt/include/QtCore/qpointer.h:
+
 /opt/homebrew/opt/qt/include/QtCore/qpoint.h:
 
 /opt/homebrew/opt/qt/include/QtCore/qobjectdefs_impl.h:
 
 /opt/homebrew/opt/qt/include/QtCore/qnamespace.h:
+
+/opt/homebrew/opt/qt/include/QtCore/qmetaobject.h:
 
 /opt/homebrew/opt/qt/include/QtCore/qmath.h:
 
@@ -3100,6 +3209,8 @@ examples/VisionInspector_autogen/EWIEGA46WW/moc_VisionInspector.cpp:
 
 /opt/homebrew/opt/qt/include/QtCore/qcompilerdetection.h:
 
+/opt/homebrew/opt/qt/include/QtGui/qtestsupport_gui.h:
+
 /opt/homebrew/opt/qt/include/QtCore/qcompare_impl.h:
 
 /opt/homebrew/opt/qt/include/QtCore/qcompare.h:
@@ -3138,9 +3249,13 @@ examples/VisionInspector_autogen/mocs_compilation.cpp:
 
 /opt/homebrew/opt/qt/include/QtCore/q23utility.h:
 
+/opt/homebrew/opt/qt/include/QtCore/q23functional.h:
+
 /opt/homebrew/opt/qt/include/QtCore/q20functional.h:
 
 /opt/homebrew/opt/qt/include/QtCore/QRect:
+
+/opt/homebrew/opt/qt/include/QtCore/QMetaEnum:
 
 /opt/homebrew/opt/qt/include/QtCore/QList:
 
@@ -3202,10 +3317,6 @@ examples/VisionInspector_autogen/mocs_compilation.cpp:
 
 /opt/homebrew/Cellar/opencv/4.13.0_15/include/opencv4/opencv2/flann/ground_truth.h:
 
-/opt/homebrew/opt/qt/include/QtWidgets/qtableview.h:
-
-/opt/homebrew/Cellar/opencv/4.13.0_15/include/opencv4/opencv2/flann/general.h:
-
 /opt/homebrew/Cellar/opencv/4.13.0_15/include/opencv4/opencv2/flann/dynamic_bitset.h:
 
 /opt/homebrew/Cellar/opencv/4.13.0_15/include/opencv4/opencv2/flann/dist.h:
@@ -3230,13 +3341,13 @@ examples/VisionInspector_autogen/mocs_compilation.cpp:
 
 /opt/homebrew/Cellar/opencv/4.13.0_15/include/opencv4/opencv2/features2d.hpp:
 
+/opt/homebrew/opt/qt/include/QtTest/qtest.h:
+
 /opt/homebrew/opt/qt/include/QtCore/quuid.h:
 
 /opt/homebrew/Cellar/opencv/4.13.0_15/include/opencv4/opencv2/dnn/utils/inference_engine.hpp:
 
 /opt/homebrew/Cellar/opencv/4.13.0_15/include/opencv4/opencv2/dnn/dnn.inl.hpp:
-
-/opt/homebrew/Cellar/opencv/4.13.0_15/include/opencv4/opencv2/dnn.hpp:
 
 /opt/homebrew/Cellar/opencv/4.13.0_15/include/opencv4/opencv2/core/vsx_utils.hpp:
 
@@ -3286,9 +3397,13 @@ examples/VisionInspector_autogen/mocs_compilation.cpp:
 
 /opt/homebrew/Cellar/opencv/4.13.0_15/include/opencv4/opencv2/core/async.hpp:
 
+/opt/homebrew/opt/qt/include/QtTest/qttestglobal.h:
+
 /opt/homebrew/Cellar/opencv/4.13.0_15/include/opencv4/opencv2/calib3d.hpp:
 
 /opt/homebrew/Cellar/opencv/4.13.0_15/include/opencv4/opencv2/imgproc/segmentation.hpp:
+
+/opt/homebrew/opt/qt/include/QtTest/qtestsystem.h:
 
 /Users/yuekuoming/code/VisionPostProcess/include/Logger.h:
 
@@ -3307,8 +3422,6 @@ examples/VisionInspector_autogen/mocs_compilation.cpp:
 /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/16/include/limits.h:
 
 /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/16/include/arm_bf16.h:
-
-/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/16/include/__stddef_wchar_t.h:
 
 /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/16/include/__stddef_size_t.h:
 
@@ -3399,8 +3512,6 @@ examples/VisionInspector_autogen/mocs_compilation.cpp:
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/_types/_seek_set.h:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/_types/_null.h:
-
-/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/_types/_nlink_t.h:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/_types/_mode_t.h:
 
@@ -3518,6 +3629,8 @@ examples/VisionInspector_autogen/mocs_compilation.cpp:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/version:
 
+/opt/homebrew/opt/qt/include/QtCore/qcbormap.h:
+
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/vector:
 
 /opt/homebrew/opt/qt/include/QtCore/qglobalstatic.h:
@@ -3532,11 +3645,19 @@ examples/VisionInspector_autogen/mocs_compilation.cpp:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/tuple:
 
+/opt/homebrew/opt/qt/lib/QtCore.framework/Headers/QDateTime:
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/_types/_nlink_t.h:
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/thread:
+
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/system_error:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/streambuf:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/stdlib.h:
+
+/opt/homebrew/opt/qt/lib/QtTest.framework/Headers/QTest:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/stdint.h:
 
@@ -3594,6 +3715,8 @@ examples/VisionInspector_autogen/mocs_compilation.cpp:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/initializer_list:
 
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/future:
+
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/filesystem:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/execution:
@@ -3603,6 +3726,8 @@ examples/VisionInspector_autogen/mocs_compilation.cpp:
 /opt/homebrew/Cellar/opencv/4.13.0_15/include/opencv4/opencv2/objdetect/graphical_code_detector.hpp:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/exception:
+
+/opt/homebrew/opt/qt/include/QtCore/QDebug:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/errno.h:
 
@@ -3696,9 +3821,19 @@ examples/VisionInspector_autogen/mocs_compilation.cpp:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__type_traits/type_list.h:
 
-/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__chrono/time_point.h:
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__type_traits/strip_signature.h:
 
-/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__type_traits/type_identity.h:
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__type_traits/result_of.h:
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__type_traits/remove_volatile.h:
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/ctime:
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__type_traits/remove_pointer.h:
+
+/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/16/include/__stddef_offsetof.h:
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__type_traits/remove_extent.h:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__type_traits/remove_cvref.h:
 
@@ -3728,8 +3863,6 @@ examples/VisionInspector_autogen/mocs_compilation.cpp:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__type_traits/lazy.h:
 
-/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__type_traits/is_void.h:
-
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__type_traits/is_constant_evaluated.h:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__type_traits/is_union.h:
@@ -3752,11 +3885,9 @@ examples/VisionInspector_autogen/mocs_compilation.cpp:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__type_traits/is_standard_layout.h:
 
-/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__memory/destruct_n.h:
-
-/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__type_traits/is_specialization.h:
-
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__type_traits/is_scalar.h:
+
+/opt/homebrew/opt/qt/lib/QtTest.framework/Headers/qtest.h:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__locale_dir/locale_base_api/bsd_locale_defaults.h:
 
@@ -3842,6 +3973,8 @@ examples/VisionInspector_autogen/mocs_compilation.cpp:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__type_traits/is_compound.h:
 
+/opt/homebrew/opt/qt/include/QtCore/qthread.h:
+
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__type_traits/is_callable.h:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__type_traits/is_assignable.h:
@@ -3878,6 +4011,8 @@ examples/VisionInspector_autogen/mocs_compilation.cpp:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__type_traits/has_virtual_destructor.h:
 
+/opt/homebrew/opt/qt/include/QtCore/qtemporarydir.h:
+
 /opt/homebrew/opt/qt/include/QtCore/qexceptionhandling.h:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__filesystem/directory_iterator.h:
@@ -3897,6 +4032,8 @@ examples/VisionInspector_autogen/mocs_compilation.cpp:
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__bit/blsr.h:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__type_traits/add_rvalue_reference.h:
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__thread/jthread.h:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__type_traits/add_pointer.h:
 
@@ -3932,6 +4069,20 @@ examples/VisionInspector_autogen/mocs_compilation.cpp:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__threading_support:
 
+/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/16/include/__stddef_wchar_t.h:
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__thread/this_thread.h:
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__memory/destruct_n.h:
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__type_traits/is_specialization.h:
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__type_traits/is_void.h:
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__condition_variable/condition_variable.h:
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__thread/formatter.h:
+
 /opt/homebrew/Cellar/opencv/4.13.0_15/include/opencv4/opencv2/objdetect/barcode.hpp:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__system_error/error_condition.h:
@@ -3946,7 +4097,19 @@ examples/VisionInspector_autogen/mocs_compilation.cpp:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__string/constexpr_c_functions.h:
 
+/opt/homebrew/Cellar/opencv/4.13.0_15/include/opencv4/opencv2/dnn.hpp:
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__stop_token/stop_state.h:
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__stop_token/intrusive_list_view.h:
+
+/opt/homebrew/opt/qt/include/QtGui/qtextdocument.h:
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__stop_token/atomic_unique_lock.h:
+
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__std_mbstate_t.h:
+
+/opt/homebrew/opt/qt/lib/QtCore.framework/Headers/qbuffer.h:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__split_buffer:
 
@@ -3980,6 +4143,8 @@ examples/VisionInspector_autogen/mocs_compilation.cpp:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__random/normal_distribution.h:
 
+/opt/homebrew/opt/qt/include/QtGui/qwindow.h:
+
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__type_traits/is_allocator.h:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__random/mersenne_twister_engine.h:
@@ -3995,6 +4160,8 @@ examples/VisionInspector_autogen/mocs_compilation.cpp:
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/string.h:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__random/uniform_real_distribution.h:
+
+/opt/homebrew/opt/qt/include/QtGui/qevent.h:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__memory/swap_allocator.h:
 
@@ -4150,10 +4317,6 @@ examples/VisionInspector_autogen/mocs_compilation.cpp:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__memory/allocator_destructor.h:
 
-/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/16/include/__stddef_offsetof.h:
-
-/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__type_traits/remove_extent.h:
-
 /opt/homebrew/Cellar/opencv/4.13.0_15/include/opencv4/opencv2/flann/flann_base.hpp:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__memory/allocator_arg_t.h:
@@ -4212,6 +4375,8 @@ examples/VisionInspector_autogen/mocs_compilation.cpp:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__iterator/ranges_iterator_traits.h:
 
+/opt/homebrew/opt/qt/lib/QtGui.framework/Headers/QScreen:
+
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc/_malloc.h:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__iterator/prev.h:
@@ -4233,6 +4398,8 @@ examples/VisionInspector_autogen/mocs_compilation.cpp:
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__iterator/iterator_traits.h:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__math/min_max.h:
+
+/opt/homebrew/opt/qt/include/QtCore/qxpfunctional.h:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/cstddef:
 
@@ -4368,6 +4535,8 @@ examples/VisionInspector_autogen/mocs_compilation.cpp:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__functional/mem_fn.h:
 
+/opt/homebrew/opt/qt/include/QtTest/qttestlib-config.h:
+
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__type_traits/is_trivially_default_constructible.h:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__concepts/constructible.h:
@@ -4410,6 +4579,8 @@ examples/VisionInspector_autogen/mocs_compilation.cpp:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__functional/binder1st.h:
 
+/opt/homebrew/opt/qt/include/QtTest/qtestspontaneevent.h:
+
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/cstdarg:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__algorithm/sample.h:
@@ -4450,6 +4621,12 @@ examples/VisionInspector_autogen/mocs_compilation.cpp:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__type_traits/aligned_storage.h:
 
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__type_traits/add_volatile.h:
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__chrono/monthday.h:
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__stop_token/stop_source.h:
+
 /opt/homebrew/opt/qt/include/QtCore/qmetatype.h:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__format/formatter_char.h:
@@ -4488,6 +4665,8 @@ examples/VisionInspector_autogen/mocs_compilation.cpp:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__format/extended_grapheme_cluster_table.h:
 
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__stop_token/stop_token.h:
+
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__format/enable_insertable.h:
 
 /Users/yuekuoming/code/VisionPostProcess/include/Detection.h:
@@ -4509,6 +4688,8 @@ examples/VisionInspector_autogen/mocs_compilation.cpp:
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/_stdio.h:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__format/concepts.h:
+
+/opt/homebrew/opt/qt/include/QtTest/qtestmouse.h:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__type_traits/decay.h:
 
@@ -4566,9 +4747,9 @@ examples/VisionInspector_autogen/mocs_compilation.cpp:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__concepts/totally_ordered.h:
 
-/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__algorithm/ranges_replace_copy_if.h:
-
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__type_traits/remove_reference.h:
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__algorithm/ranges_replace_copy_if.h:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__type_traits/is_final.h:
 
@@ -4676,6 +4857,8 @@ examples/VisionInspector_autogen/mocs_compilation.cpp:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__compare/compare_strong_order_fallback.h:
 
+/opt/homebrew/opt/qt/lib/QtCore.framework/Headers/QBuffer:
+
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__charconv/to_chars_result.h:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__algorithm/ranges_ends_with.h:
@@ -4712,13 +4895,15 @@ examples/VisionInspector_autogen/mocs_compilation.cpp:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__filesystem/file_time_type.h:
 
-/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__type_traits/add_volatile.h:
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__type_traits/type_identity.h:
 
-/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__chrono/monthday.h:
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__chrono/time_point.h:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__type_traits/remove_cv.h:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__chrono/literals.h:
+
+/opt/homebrew/opt/qt/include/QtTest/qtesttouch.h:
 
 /opt/homebrew/Cellar/opencv/4.13.0_15/include/opencv4/opencv2/dnn/dict.hpp:
 
@@ -4838,6 +5023,8 @@ examples/VisionInspector_autogen/mocs_compilation.cpp:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__atomic/is_always_lock_free.h:
 
+/opt/homebrew/opt/qt/lib/QtGui.framework/Headers/qimage.h:
+
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__atomic/fence.h:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__algorithm/copy_move_common.h:
@@ -4866,7 +5053,7 @@ examples/VisionInspector_autogen/mocs_compilation.cpp:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__atomic/atomic_flag.h:
 
-/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__type_traits/result_of.h:
+/opt/homebrew/opt/qt/include/QtCore/QMargins:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__type_traits/is_trivially_copyable.h:
 
@@ -5019,6 +5206,8 @@ examples/VisionInspector_autogen/mocs_compilation.cpp:
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__numeric/reduce.h:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__format/format_parse_context.h:
+
+/opt/homebrew/opt/qt/lib/QtGui.framework/Headers/QImage:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__algorithm/partition_copy.h:
 
@@ -5200,6 +5389,8 @@ examples/VisionInspector_autogen/mocs_compilation.cpp:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__algorithm/ranges_includes.h:
 
+/opt/homebrew/opt/qt/include/QtTest/qbenchmarkmetric.h:
+
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__algorithm/ranges_unique_copy.h:
 
 /opt/homebrew/opt/qt/include/QtCore/qvarlengtharray.h:
@@ -5230,6 +5421,8 @@ examples/VisionInspector_autogen/mocs_compilation.cpp:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__concepts/predicate.h:
 
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__thread/thread.h:
+
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__algorithm/ranges_equal.h:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__algorithm/minmax_element.h:
@@ -5245,8 +5438,6 @@ examples/VisionInspector_autogen/mocs_compilation.cpp:
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/_types/_off_t.h:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/_ctermid.h:
-
-/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__type_traits/strip_signature.h:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__iterator/counted_iterator.h:
 
@@ -5276,6 +5467,8 @@ examples/VisionInspector_autogen/mocs_compilation.cpp:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__type_traits/is_move_assignable.h:
 
+/opt/homebrew/opt/qt/include/QtTest/qtestdata.h:
+
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__algorithm/ranges_binary_search.h:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__math/error_functions.h:
@@ -5297,6 +5490,8 @@ examples/VisionInspector_autogen/mocs_compilation.cpp:
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__algorithm/equal_range.h:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__thread/id.h:
+
+/opt/homebrew/opt/qt/include/QtCore/qbitarray.h:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__algorithm/pstl_is_partitioned.h:
 
@@ -5354,8 +5549,6 @@ examples/VisionInspector_autogen/mocs_compilation.cpp:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__algorithm/in_in_out_result.h:
 
-/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__condition_variable/condition_variable.h:
-
 /opt/homebrew/opt/qt/include/QtWidgets/qtwidgetsglobal.h:
 
 /opt/homebrew/Cellar/opencv/4.13.0_15/include/opencv4/opencv2/flann/random.h:
@@ -5384,11 +5577,17 @@ examples/VisionInspector_autogen/mocs_compilation.cpp:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__algorithm/pstl_backends/cpu_backends/for_each.h:
 
-/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__type_traits/remove_volatile.h:
-
 /opt/homebrew/opt/qt/include/QtGui/qpicture.h:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__algorithm/pstl_backends/cpu_backends/find_if.h:
+
+/opt/homebrew/opt/qt/include/QtWidgets/qtableview.h:
+
+/opt/homebrew/opt/qt/include/QtTest/qtestevent.h:
+
+/opt/homebrew/Cellar/opencv/4.13.0_15/include/opencv4/opencv2/flann/general.h:
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__stop_token/intrusive_shared_ptr.h:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__math/exponential_functions.h:
 
@@ -5616,10 +5815,6 @@ examples/VisionInspector_autogen/mocs_compilation.cpp:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/_types/_uint16_t.h:
 
-/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/ctime:
-
-/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__type_traits/remove_pointer.h:
-
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/alloca.h:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__functional/weak_result_type.h:
@@ -5676,6 +5871,8 @@ examples/VisionInspector_autogen/mocs_compilation.cpp:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__algorithm/is_sorted_until.h:
 
+/opt/homebrew/opt/qt/include/QtGui/qsurfaceformat.h:
+
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/_types/_intmax_t.h:
 
 /opt/homebrew/opt/qt/include/QtWidgets/qlistview.h:
@@ -5718,6 +5915,8 @@ examples/VisionInspector_autogen/mocs_compilation.cpp:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__algorithm/replace_copy.h:
 
+/opt/homebrew/opt/qt/include/QtCore/qcborarray.h:
+
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__functional/unary_function.h:
 
 /opt/homebrew/opt/qt/include/QtCore/qlist.h:
@@ -5745,6 +5944,8 @@ examples/VisionInspector_autogen/mocs_compilation.cpp:
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__compare/strong_order.h:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__iterator/move_sentinel.h:
+
+/opt/homebrew/opt/qt/include/QtCore/QEvent:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__filesystem/directory_entry.h:
 

@@ -324,7 +324,16 @@
 		"/Applications/CMake.app/Contents/share/cmake-3.31/Modules/CMakeFindDependencyMacro.cmake",
 		"/opt/homebrew/opt/qt/lib/cmake/Qt6Widgets/Qt6QMacStylePluginTargets.cmake",
 		"/opt/homebrew/opt/qt/lib/cmake/Qt6Widgets/Qt6QMacStylePluginTargets-release.cmake",
-		"/opt/homebrew/opt/qt/lib/cmake/Qt6Widgets/Qt6QMacStylePluginAdditionalTargetInfo.cmake"
+		"/opt/homebrew/opt/qt/lib/cmake/Qt6Widgets/Qt6QMacStylePluginAdditionalTargetInfo.cmake",
+		"/opt/homebrew/opt/qt/lib/cmake/Qt6Test/Qt6TestConfigVersion.cmake",
+		"/opt/homebrew/opt/qt/lib/cmake/Qt6Test/Qt6TestConfigVersionImpl.cmake",
+		"/opt/homebrew/opt/qt/lib/cmake/Qt6Test/Qt6TestConfig.cmake",
+		"/Applications/CMake.app/Contents/share/cmake-3.31/Modules/CMakeFindDependencyMacro.cmake",
+		"/opt/homebrew/opt/qt/lib/cmake/Qt6Test/Qt6TestDependencies.cmake",
+		"/opt/homebrew/opt/qt/lib/cmake/Qt6Test/Qt6TestTargets.cmake",
+		"/opt/homebrew/opt/qt/lib/cmake/Qt6Test/Qt6TestTargets-release.cmake",
+		"/opt/homebrew/opt/qt/lib/cmake/Qt6Test/Qt6TestAdditionalTargetInfo.cmake",
+		"/opt/homebrew/opt/qt/lib/cmake/Qt6Test/Qt6TestVersionlessTargets.cmake"
 	],
 	"CMAKE_SOURCE_DIR" : "/Users/yuekuoming/code/VisionPostProcess",
 	"CROSS_CONFIG" : false,

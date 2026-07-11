@@ -170,6 +170,7 @@ VisionInspector.app/Contents/MacOS/VisionInspector: /opt/homebrew/opt/opencv/lib
 VisionInspector.app/Contents/MacOS/VisionInspector: /opt/homebrew/opt/opencv/lib/libopencv_core.4.13.0.dylib
 VisionInspector.app/Contents/MacOS/VisionInspector: /opt/homebrew/opt/qt/lib/QtWidgets.framework/Versions/A/QtWidgets
 VisionInspector.app/Contents/MacOS/VisionInspector: /opt/homebrew/opt/qt/lib/QtGui.framework/Versions/A/QtGui
+VisionInspector.app/Contents/MacOS/VisionInspector: /opt/homebrew/opt/qt/lib/QtTest.framework/Versions/A/QtTest
 VisionInspector.app/Contents/MacOS/VisionInspector: /opt/homebrew/opt/qt/lib/QtCore.framework/Versions/A/QtCore
 VisionInspector.app/Contents/MacOS/VisionInspector: examples/CMakeFiles/VisionInspector.dir/link.txt
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/Users/yuekuoming/code/VisionPostProcess/build2/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Linking CXX executable ../VisionInspector.app/Contents/MacOS/VisionInspector"
