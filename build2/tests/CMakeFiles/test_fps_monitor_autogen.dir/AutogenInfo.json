@@ -20,7 +20,7 @@
 	"HEADER_EXTENSIONS" : [ "h", "hh", "h++", "hm", "hpp", "hxx", "in", "txx" ],
 	"INCLUDE_DIR" : "/Users/yuekuoming/code/VisionPostProcess/build2/tests/test_fps_monitor_autogen/include",
 	"MOC_COMPILATION_FILE" : "/Users/yuekuoming/code/VisionPostProcess/build2/tests/test_fps_monitor_autogen/mocs_compilation.cpp",
-	"MOC_DEFINITIONS" : [],
+	"MOC_DEFINITIONS" : [ "BUILD_ONNX_ENABLE" ],
 	"MOC_DEPEND_FILTERS" : 
 	[
 		[
@@ -31,6 +31,7 @@
 	"MOC_INCLUDES" : 
 	[
 		"/Users/yuekuoming/code/VisionPostProcess/include",
+		"/Users/yuekuoming/code/VisionPostProcess/build2/_deps/onnxruntime-src/include",
 		"/opt/homebrew/Cellar/opencv/4.13.0_15/include/opencv4",
 		"/usr/local/include",
 		"/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1",

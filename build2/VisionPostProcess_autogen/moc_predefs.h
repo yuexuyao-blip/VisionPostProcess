@@ -1,4 +1,5 @@
 #define ARCHITECTURE_ID "arm64"
+#define BUILD_ONNX_ENABLE 1
 #define SIZEOF_DPTR (sizeof(void*))
 #define VisionPostProcess_EXPORTS 1
 #define _LP64 1

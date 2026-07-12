@@ -168,6 +168,7 @@ tests/test_geometry: /opt/homebrew/opt/opencv/lib/libopencv_xphoto.4.13.0.dylib
 tests/test_geometry: /opt/homebrew/opt/opencv/lib/libopencv_photo.4.13.0.dylib
 tests/test_geometry: /opt/homebrew/opt/opencv/lib/libopencv_imgproc.4.13.0.dylib
 tests/test_geometry: /opt/homebrew/opt/opencv/lib/libopencv_core.4.13.0.dylib
+tests/test_geometry: _deps/onnxruntime-src/lib/libonnxruntime.dylib
 tests/test_geometry: tests/CMakeFiles/test_geometry.dir/link.txt
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/Users/yuekuoming/code/VisionPostProcess/build2/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Linking CXX executable test_geometry"
 	cd /Users/yuekuoming/code/VisionPostProcess/build2/tests && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/test_geometry.dir/link.txt --verbose=$(VERBOSE)

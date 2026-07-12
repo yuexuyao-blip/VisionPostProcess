@@ -14,7 +14,7 @@ VisionPostProcess_autogen/timestamp: /Users/yuekuoming/code/VisionPostProcess/CM
   /Users/yuekuoming/code/VisionPostProcess/src/FPSMonitor.cpp \
   /Users/yuekuoming/code/VisionPostProcess/src/Geometry.cpp \
   /Users/yuekuoming/code/VisionPostProcess/src/InferenceSlicer.cpp \
-  /Users/yuekuoming/code/VisionPostProcess/src/ONNXDetector_stub.cpp \
+  /Users/yuekuoming/code/VisionPostProcess/src/ONNXDetector.cpp \
   /Users/yuekuoming/code/VisionPostProcess/src/Tracker.cpp \
   /Users/yuekuoming/code/VisionPostProcess/src/VideoProcessor.cpp \
   /opt/homebrew/Cellar/qt/6.7.3/lib/cmake/Qt6/FindWrapAtomic.cmake \
@@ -254,6 +254,9 @@ VisionPostProcess_autogen/timestamp: /Users/yuekuoming/code/VisionPostProcess/CM
   /opt/homebrew/share/cmake/Modules/Compiler/CMakeCommonCompilerMacros.cmake \
   /opt/homebrew/share/cmake/Modules/Compiler/Clang.cmake \
   /opt/homebrew/share/cmake/Modules/Compiler/GNU.cmake \
+  /opt/homebrew/share/cmake/Modules/ExternalProject/shared_internal_commands.cmake \
+  /opt/homebrew/share/cmake/Modules/FetchContent.cmake \
+  /opt/homebrew/share/cmake/Modules/FetchContent/CMakeLists.cmake.in \
   /opt/homebrew/share/cmake/Modules/FindOpenGL.cmake \
   /opt/homebrew/share/cmake/Modules/FindPackageHandleStandardArgs.cmake \
   /opt/homebrew/share/cmake/Modules/FindPackageMessage.cmake \
@@ -297,6 +300,10 @@ VisionPostProcess_autogen/timestamp: /Users/yuekuoming/code/VisionPostProcess/CM
 /opt/homebrew/share/cmake/Modules/FindPackageHandleStandardArgs.cmake:
 
 /opt/homebrew/share/cmake/Modules/FindOpenGL.cmake:
+
+/opt/homebrew/share/cmake/Modules/FetchContent.cmake:
+
+/opt/homebrew/share/cmake/Modules/ExternalProject/shared_internal_commands.cmake:
 
 /opt/homebrew/share/cmake/Modules/Compiler/Clang.cmake:
 
@@ -644,6 +651,8 @@ CMakeFiles/4.3.3/CMakeSystem.cmake:
 
 /opt/homebrew/opt/qt/lib/cmake/Qt6Gui/Qt6QSvgIconPluginTargets.cmake:
 
+/opt/homebrew/share/cmake/Modules/FetchContent/CMakeLists.cmake.in:
+
 /opt/homebrew/opt/qt/lib/cmake/Qt6GuiTools/Qt6GuiToolsConfigVersionImpl.cmake:
 
 /opt/homebrew/opt/qt/lib/cmake/Qt6Core/Qt6QDarwinBluetoothPermissionPluginDependencies.cmake:
@@ -734,6 +743,8 @@ CMakeFiles/4.3.3/CMakeSystem.cmake:
 
 /opt/homebrew/Cellar/qt/6.7.3/lib/cmake/Qt6/QtPublicFindPackageHelpers.cmake:
 
+/Users/yuekuoming/code/VisionPostProcess/src/ONNXDetector.cpp:
+
 /opt/homebrew/opt/qt/lib/cmake/Qt6Gui/Qt6QSvgPluginTargets.cmake:
 
 /opt/homebrew/opt/qt/lib/cmake/Qt6Gui/Qt6GuiVersionlessTargets.cmake:
@@ -772,8 +783,6 @@ CMakeFiles/4.3.3/CMakeSystem.cmake:
 
 /opt/homebrew/Cellar/qt/6.7.3/lib/cmake/Qt6/FindWrapOpenGL.cmake:
 
-/Users/yuekuoming/code/VisionPostProcess/src/ONNXDetector_stub.cpp:
-
 /opt/homebrew/opt/qt/lib/cmake/Qt6Gui/Qt6QGifPluginConfig.cmake:
 
 /opt/homebrew/Cellar/qt/6.7.3/lib/cmake/Qt6/QtPublicFinalizerHelpers.cmake:
@@ -806,13 +815,13 @@ CMakeFiles/4.3.3/CMakeCXXCompiler.cmake:
 
 /opt/homebrew/Cellar/qt/6.7.3/lib/cmake/Qt6/FindWrapAtomic.cmake:
 
-/opt/homebrew/opt/qt/lib/cmake/Qt6Core/Qt6QDarwinCameraPermissionPluginTargets.cmake:
-
 /opt/homebrew/opt/qt/lib/cmake/Qt6Widgets/Qt6WidgetsConfigVersionImpl.cmake:
 
 /opt/homebrew/opt/qt/lib/cmake/Qt6GuiTools/Qt6GuiToolsVersionlessTargets.cmake:
 
 /opt/homebrew/opt/qt/lib/cmake/Qt6Core/Qt6CoreAdditionalTargetInfo.cmake:
+
+/opt/homebrew/opt/qt/lib/cmake/Qt6Core/Qt6QDarwinCameraPermissionPluginTargets.cmake:
 
 /opt/homebrew/Cellar/qt/6.7.3/lib/cmake/Qt6/QtPublicWalkLibsHelpers.cmake:
 

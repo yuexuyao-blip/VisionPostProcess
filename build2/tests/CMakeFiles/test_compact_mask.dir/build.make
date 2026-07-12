@@ -168,6 +168,7 @@ tests/test_compact_mask: /opt/homebrew/opt/opencv/lib/libopencv_xphoto.4.13.0.dy
 tests/test_compact_mask: /opt/homebrew/opt/opencv/lib/libopencv_photo.4.13.0.dylib
 tests/test_compact_mask: /opt/homebrew/opt/opencv/lib/libopencv_imgproc.4.13.0.dylib
 tests/test_compact_mask: /opt/homebrew/opt/opencv/lib/libopencv_core.4.13.0.dylib
+tests/test_compact_mask: _deps/onnxruntime-src/lib/libonnxruntime.dylib
 tests/test_compact_mask: tests/CMakeFiles/test_compact_mask.dir/link.txt
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/Users/yuekuoming/code/VisionPostProcess/build2/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Linking CXX executable test_compact_mask"
 	cd /Users/yuekuoming/code/VisionPostProcess/build2/tests && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/test_compact_mask.dir/link.txt --verbose=$(VERBOSE)

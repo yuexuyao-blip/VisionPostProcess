@@ -19,7 +19,7 @@ set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/Users/yuekuoming/code/VisionPostProcess/src/FPSMonitor.cpp" "CMakeFiles/VisionPostProcess.dir/src/FPSMonitor.cpp.o" "gcc" "CMakeFiles/VisionPostProcess.dir/src/FPSMonitor.cpp.o.d"
   "/Users/yuekuoming/code/VisionPostProcess/src/Geometry.cpp" "CMakeFiles/VisionPostProcess.dir/src/Geometry.cpp.o" "gcc" "CMakeFiles/VisionPostProcess.dir/src/Geometry.cpp.o.d"
   "/Users/yuekuoming/code/VisionPostProcess/src/InferenceSlicer.cpp" "CMakeFiles/VisionPostProcess.dir/src/InferenceSlicer.cpp.o" "gcc" "CMakeFiles/VisionPostProcess.dir/src/InferenceSlicer.cpp.o.d"
-  "/Users/yuekuoming/code/VisionPostProcess/src/ONNXDetector_stub.cpp" "CMakeFiles/VisionPostProcess.dir/src/ONNXDetector_stub.cpp.o" "gcc" "CMakeFiles/VisionPostProcess.dir/src/ONNXDetector_stub.cpp.o.d"
+  "/Users/yuekuoming/code/VisionPostProcess/src/ONNXDetector.cpp" "CMakeFiles/VisionPostProcess.dir/src/ONNXDetector.cpp.o" "gcc" "CMakeFiles/VisionPostProcess.dir/src/ONNXDetector.cpp.o.d"
   "/Users/yuekuoming/code/VisionPostProcess/src/Tracker.cpp" "CMakeFiles/VisionPostProcess.dir/src/Tracker.cpp.o" "gcc" "CMakeFiles/VisionPostProcess.dir/src/Tracker.cpp.o.d"
   "/Users/yuekuoming/code/VisionPostProcess/src/VideoProcessor.cpp" "CMakeFiles/VisionPostProcess.dir/src/VideoProcessor.cpp.o" "gcc" "CMakeFiles/VisionPostProcess.dir/src/VideoProcessor.cpp.o.d"
   )

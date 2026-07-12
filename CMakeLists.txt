@@ -9,7 +9,7 @@ set(CMAKE_AUTOMOC ON)
 option(BUILD_ONNX "Enable ONNX Runtime support" OFF)
 
 if(BUILD_ONNX)
-    # 方式1: 尝试 find_package
+    # 方式1: 尝试 find_package (CMake config)
     find_package(onnxruntime CONFIG QUIET)
     
     if(NOT onnxruntime_FOUND)
@@ -25,13 +25,13 @@ if(BUILD_ONNX)
         )
         if(ONNXRUNTIME_INCLUDE_DIR AND ONNXRUNTIME_LIB)
             set(onnxruntime_FOUND TRUE)
-            message(STATUS "Found ONNX Runtime: ${ONNXRUNTIME_LIB}")
+            message(STATUS "Found ONNX Runtime (system): ${ONNXRUNTIME_LIB}")
         endif()
     endif()
 
     if(onnxruntime_FOUND)
         set(BUILD_ONNX_ENABLE ON)
-        message(STATUS "BUILD_ONNX=ON — ONNX Runtime support enabled")
+        message(STATUS "BUILD_ONNX=ON - ONNX Runtime support enabled (system)")
     else()
         # 方式3: 下载预编译包
         message(STATUS "ONNX Runtime not found locally, attempting download...")
@@ -40,17 +40,13 @@ if(BUILD_ONNX)
         if(APPLE)
             if(CMAKE_SYSTEM_PROCESSOR STREQUAL "arm64" OR CMAKE_SYSTEM_PROCESSOR STREQUAL "aarch64")
                 set(ORT_URL "https://github.com/microsoft/onnxruntime/releases/download/v1.18.0/onnxruntime-osx-arm64-1.18.0.tgz")
-                set(ORT_DIR "onnxruntime-osx-arm64-1.18.0")
             else()
                 set(ORT_URL "https://github.com/microsoft/onnxruntime/releases/download/v1.18.0/onnxruntime-osx-x86_64-1.18.0.tgz")
-                set(ORT_DIR "onnxruntime-osx-x86_64-1.18.0")
             endif()
         elseif(WIN32)
             set(ORT_URL "https://github.com/microsoft/onnxruntime/releases/download/v1.18.0/onnxruntime-win-x64-1.18.0.zip")
-            set(ORT_DIR "onnxruntime-win-x64-1.18.0")
         else()
             set(ORT_URL "https://github.com/microsoft/onnxruntime/releases/download/v1.18.0/onnxruntime-linux-x64-1.18.0.tgz")
-            set(ORT_DIR "onnxruntime-linux-x64-1.18.0")
         endif()
 
         FetchContent_Declare(onnxruntime URL ${ORT_URL})
@@ -59,9 +55,20 @@ if(BUILD_ONNX)
             FetchContent_Populate(onnxruntime)
         endif()
 
-        set(ONNXRUNTIME_INCLUDE_DIR "${onnxruntime_SOURCE_DIR}/${ORT_DIR}/include" CACHE PATH "" FORCE)
-        set(ONNXRUNTIME_LIB_DIR "${onnxruntime_SOURCE_DIR}/${ORT_DIR}/lib" CACHE PATH "" FORCE)
-        
+        # tgz可能解压到子目录或直接到根，自动检测
+        if(EXISTS "${onnxruntime_SOURCE_DIR}/include/onnxruntime_cxx_api.h")
+            set(ONNXRUNTIME_INCLUDE_DIR "${onnxruntime_SOURCE_DIR}/include" CACHE PATH "" FORCE)
+            set(ONNXRUNTIME_LIB_DIR "${onnxruntime_SOURCE_DIR}/lib" CACHE PATH "" FORCE)
+        else()
+            # 查找子目录
+            file(GLOB ORT_SUBDIRS "${onnxruntime_SOURCE_DIR}/onnxruntime-*")
+            if(ORT_SUBDIRS)
+                list(GET ORT_SUBDIRS 0 ORT_SUBDIR)
+                set(ONNXRUNTIME_INCLUDE_DIR "${ORT_SUBDIR}/include" CACHE PATH "" FORCE)
+                set(ONNXRUNTIME_LIB_DIR "${ORT_SUBDIR}/lib" CACHE PATH "" FORCE)
+            endif()
+        endif()
+
         find_library(ONNXRUNTIME_LIB
             NAMES onnxruntime
             PATHS ${ONNXRUNTIME_LIB_DIR}
@@ -77,7 +84,7 @@ if(BUILD_ONNX)
         endif()
     endif()
 else()
-    message(STATUS "BUILD_ONNX=OFF — ONNX Runtime support disabled")
+    message(STATUS "BUILD_ONNX=OFF - ONNX Runtime support disabled")
 endif()
 
 # OpenCV

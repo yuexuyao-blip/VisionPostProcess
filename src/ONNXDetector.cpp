@@ -8,6 +8,9 @@
 #include "ONNXDetector.h"
 #include "Logger.h"
 #include <onnxruntime_cxx_api.h>
+#ifdef __APPLE__
+#include <coreml_provider_factory.h>
+#endif
 #include <algorithm>
 #include <numeric>
 #include <cmath>
@@ -236,8 +239,8 @@ bool ONNXDetector::load(const std::string& modelPath, bool useGPU) {
         // GPU加速（CoreML on macOS, CUDA on other platforms）
         if (useGPU) {
 #ifdef __APPLE__
-            OrtCoreMLExecutionProviderOptions options;
-            impl_->sessionOptions.AppendExecutionProvider_CoreML(options);
+            uint32_t coreml_flags = 0;
+            OrtSessionOptionsAppendExecutionProvider_CoreML(impl_->sessionOptions, coreml_flags);
 #elif defined(_WIN32) || defined(__linux__)
             OrtCUDAExecutionProviderOptions options;
             impl_->sessionOptions.AppendExecutionProvider_CUDA(options);
@@ -297,7 +300,7 @@ bool ONNXDetector::load(const std::string& modelPath, bool useGPU) {
 
         // 尝试从模型metadata读取类别名称
         Ort::ModelMetadata metadata = impl_->session->GetModelMetadata();
-        if (metadata.IsInitialized()) {
+        {
             auto namesStr = metadata.LookupCustomMetadataMapAllocated("names", allocator);
             if (namesStr) {
                 // 解析JSON格式的类别名称 {"0": "person", ...}

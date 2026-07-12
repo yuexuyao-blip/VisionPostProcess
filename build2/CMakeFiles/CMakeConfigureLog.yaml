@@ -8548,3 +8548,88 @@ events:
         - "/Network/Library/Frameworks"
         - "/System/Library/Frameworks"
 ...
+
+---
+events:
+  -
+    kind: "find-v1"
+    backtrace:
+      - "CMakeLists.txt:72 (find_library)"
+    mode: "library"
+    variable: "ONNXRUNTIME_LIB"
+    description: "Path to a library."
+    settings:
+      SearchFramework: "FIRST"
+      SearchAppBundle: "FIRST"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "onnxruntime"
+    candidate_directories:
+      - "/Users/yuekuoming/code/VisionPostProcess/build2/_deps/onnxruntime-src/lib/"
+    found: "/Users/yuekuoming/code/VisionPostProcess/build2/_deps/onnxruntime-src/lib/libonnxruntime.dylib"
+    search_context:
+      CMAKE_PREFIX_PATH:
+        - "/opt/homebrew/opt/qt"
+      ENV{PATH}:
+        - "/Users/yuekuoming/.local/bin"
+        - "/opt/homebrew/bin"
+        - "/opt/homebrew/sbin"
+        - "/usr/local/bin"
+        - "/System/Cryptexes/App/usr/bin"
+        - "/usr/bin"
+        - "/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin"
+        - "/Library/Apple/usr/bin"
+        - "/usr/local/share/dotnet"
+        - "~/.dotnet/tools"
+        - "/Users/yuekuoming/Library/Application Support/autoclaw/embedded-gateway-runtime/221f9e931ab11338/node"
+        - "/Applications/AutoClaw.app/Contents/Resources/node"
+        - "/Users/yuekuoming/bin"
+        - "/Applications/AutoClaw.app/Contents/Resources/node/darwin-arm64"
+        - "/Users/yuekuoming/.codex/tmp/arg0/codex-arg0HaYf3P"
+        - "/Users/yuekuoming/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin"
+        - "/Users/yuekuoming/.antigravity/antigravity/bin"
+        - "/Users/yuekuoming/.bun/bin"
+        - "/Users/yuekuoming/Anaconda/anaconda3/bin"
+        - "/Users/yuekuoming/Anaconda/anaconda3/condabin"
+        - "/usr/local/opt/zeromq/bin"
+        - "/Applications/CMake.app/Contents/bin"
+        - "/Users/yuekuoming/.lmstudio/bin"
+        - "/Applications/Codex.app/Contents/Resources"
+        - "/Users/yuekuoming/Library/pnpm"
+        - "/Users/yuekuoming/.orbstack/bin"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr"
+        - "/opt/homebrew"
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/opt/homebrew"
+        - "/usr/local"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+        - "/sw"
+        - "/opt/local"
+      CMAKE_SYSTEM_LIBRARY_PATH:
+        - "/usr/lib/X11"
+      CMAKE_SYSTEM_FRAMEWORK_PATH:
+        - "~/Library/Frameworks"
+        - "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/Library/Frameworks"
+        - "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/Network/Library/Frameworks"
+        - "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks"
+        - "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks"
+        - "/Applications/Xcode.app/Contents/Developer/Library/Frameworks"
+        - "/Library/Frameworks"
+        - "/Network/Library/Frameworks"
+        - "/System/Library/Frameworks"
+...

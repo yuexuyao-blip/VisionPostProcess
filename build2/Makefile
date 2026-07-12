@@ -975,29 +975,29 @@ src/InferenceSlicer.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/VisionPostProcess.dir/build.make CMakeFiles/VisionPostProcess.dir/src/InferenceSlicer.cpp.s
 .PHONY : src/InferenceSlicer.cpp.s
 
-src/ONNXDetector_stub.o: src/ONNXDetector_stub.cpp.o
-.PHONY : src/ONNXDetector_stub.o
+src/ONNXDetector.o: src/ONNXDetector.cpp.o
+.PHONY : src/ONNXDetector.o
 
 # target to build an object file
-src/ONNXDetector_stub.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/VisionPostProcess.dir/build.make CMakeFiles/VisionPostProcess.dir/src/ONNXDetector_stub.cpp.o
-.PHONY : src/ONNXDetector_stub.cpp.o
+src/ONNXDetector.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/VisionPostProcess.dir/build.make CMakeFiles/VisionPostProcess.dir/src/ONNXDetector.cpp.o
+.PHONY : src/ONNXDetector.cpp.o
 
-src/ONNXDetector_stub.i: src/ONNXDetector_stub.cpp.i
-.PHONY : src/ONNXDetector_stub.i
+src/ONNXDetector.i: src/ONNXDetector.cpp.i
+.PHONY : src/ONNXDetector.i
 
 # target to preprocess a source file
-src/ONNXDetector_stub.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/VisionPostProcess.dir/build.make CMakeFiles/VisionPostProcess.dir/src/ONNXDetector_stub.cpp.i
-.PHONY : src/ONNXDetector_stub.cpp.i
+src/ONNXDetector.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/VisionPostProcess.dir/build.make CMakeFiles/VisionPostProcess.dir/src/ONNXDetector.cpp.i
+.PHONY : src/ONNXDetector.cpp.i
 
-src/ONNXDetector_stub.s: src/ONNXDetector_stub.cpp.s
-.PHONY : src/ONNXDetector_stub.s
+src/ONNXDetector.s: src/ONNXDetector.cpp.s
+.PHONY : src/ONNXDetector.s
 
 # target to generate assembly for a file
-src/ONNXDetector_stub.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/VisionPostProcess.dir/build.make CMakeFiles/VisionPostProcess.dir/src/ONNXDetector_stub.cpp.s
-.PHONY : src/ONNXDetector_stub.cpp.s
+src/ONNXDetector.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/VisionPostProcess.dir/build.make CMakeFiles/VisionPostProcess.dir/src/ONNXDetector.cpp.s
+.PHONY : src/ONNXDetector.cpp.s
 
 src/Tracker.o: src/Tracker.cpp.o
 .PHONY : src/Tracker.o
@@ -1134,9 +1134,9 @@ help:
 	@echo "... src/InferenceSlicer.o"
 	@echo "... src/InferenceSlicer.i"
 	@echo "... src/InferenceSlicer.s"
-	@echo "... src/ONNXDetector_stub.o"
-	@echo "... src/ONNXDetector_stub.i"
-	@echo "... src/ONNXDetector_stub.s"
+	@echo "... src/ONNXDetector.o"
+	@echo "... src/ONNXDetector.i"
+	@echo "... src/ONNXDetector.s"
 	@echo "... src/Tracker.o"
 	@echo "... src/Tracker.i"
 	@echo "... src/Tracker.s"

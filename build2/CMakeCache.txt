@@ -15,7 +15,7 @@
 ########################
 
 //Enable ONNX Runtime support
-BUILD_ONNX:BOOL=OFF
+BUILD_ONNX:BOOL=ON
 
 //Path to a program.
 CMAKE_ADDR2LINE:FILEPATH=CMAKE_ADDR2LINE-NOTFOUND
@@ -293,12 +293,12 @@ FETCHCONTENT_UPDATES_DISCONNECTED_ONNXRUNTIME:BOOL=OFF
 //Path to a program.
 MACDEPLOYQT_EXECUTABLE:FILEPATH=/opt/homebrew/opt/qt/bin/macdeployqt
 
-ONNXRUNTIME_INCLUDE_DIR:PATH=/Users/yuekuoming/code/VisionPostProcess/build2/_deps/onnxruntime-src/onnxruntime-osx-arm64-1.18.0/include
+ONNXRUNTIME_INCLUDE_DIR:PATH=/Users/yuekuoming/code/VisionPostProcess/build2/_deps/onnxruntime-src/include
 
 //Path to a library.
-ONNXRUNTIME_LIB:FILEPATH=ONNXRUNTIME_LIB-NOTFOUND
+ONNXRUNTIME_LIB:FILEPATH=/Users/yuekuoming/code/VisionPostProcess/build2/_deps/onnxruntime-src/lib/libonnxruntime.dylib
 
-ONNXRUNTIME_LIB_DIR:PATH=/Users/yuekuoming/code/VisionPostProcess/build2/_deps/onnxruntime-src/onnxruntime-osx-arm64-1.18.0/lib
+ONNXRUNTIME_LIB_DIR:PATH=/Users/yuekuoming/code/VisionPostProcess/build2/_deps/onnxruntime-src/lib
 
 //Include for the OpenGL GLU library
 OPENGL_GLU_INCLUDE_DIR:PATH=/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/OpenGL.framework

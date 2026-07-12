@@ -1,13 +1,13 @@
-test_detection 6 0.180639
-test_annotator 6 0.0772675
-test_counter 6 0.0675257
-test_tracker 6 0.0674564
-test_video 5 0.0920671
-test_geometry 5 0.104634
-test_draw 5 0.0855693
-test_fps_monitor 5 0.365348
-test_smoother 5 0.0858933
-test_slicer 5 0.0825388
-test_compact_mask 5 0.0865386
-test_onnx 1 0.418699
+test_detection 7 0.146614
+test_annotator 7 0.0596529
+test_counter 7 0.0632846
+test_tracker 7 0.0586077
+test_video 6 0.0798771
+test_geometry 6 0.0686191
+test_draw 6 0.0879326
+test_fps_monitor 6 0.325557
+test_smoother 6 0.0683184
+test_slicer 6 0.0703499
+test_compact_mask 6 0.0731948
+test_onnx 2 0.213891
 ---

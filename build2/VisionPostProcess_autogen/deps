@@ -12,7 +12,7 @@ VisionPostProcess_autogen/timestamp: \
 	/Users/yuekuoming/code/VisionPostProcess/src/FPSMonitor.cpp \
 	/Users/yuekuoming/code/VisionPostProcess/src/Geometry.cpp \
 	/Users/yuekuoming/code/VisionPostProcess/src/InferenceSlicer.cpp \
-	/Users/yuekuoming/code/VisionPostProcess/src/ONNXDetector_stub.cpp \
+	/Users/yuekuoming/code/VisionPostProcess/src/ONNXDetector.cpp \
 	/Users/yuekuoming/code/VisionPostProcess/src/Tracker.cpp \
 	/Users/yuekuoming/code/VisionPostProcess/src/VideoProcessor.cpp \
 	/opt/homebrew/Cellar/qt/6.7.3/lib/cmake/Qt6/FindWrapAtomic.cmake \
@@ -251,6 +251,9 @@ VisionPostProcess_autogen/timestamp: \
 	/opt/homebrew/share/cmake/Modules/Compiler/CMakeCommonCompilerMacros.cmake \
 	/opt/homebrew/share/cmake/Modules/Compiler/Clang.cmake \
 	/opt/homebrew/share/cmake/Modules/Compiler/GNU.cmake \
+	/opt/homebrew/share/cmake/Modules/ExternalProject/shared_internal_commands.cmake \
+	/opt/homebrew/share/cmake/Modules/FetchContent.cmake \
+	/opt/homebrew/share/cmake/Modules/FetchContent/CMakeLists.cmake.in \
 	/opt/homebrew/share/cmake/Modules/FindOpenGL.cmake \
 	/opt/homebrew/share/cmake/Modules/FindPackageHandleStandardArgs.cmake \
 	/opt/homebrew/share/cmake/Modules/FindPackageMessage.cmake \

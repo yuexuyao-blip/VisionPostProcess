@@ -226,19 +226,19 @@ CMakeFiles/VisionPostProcess.dir/src/InferenceSlicer.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/VisionPostProcess.dir/src/InferenceSlicer.cpp.s"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/yuekuoming/code/VisionPostProcess/src/InferenceSlicer.cpp -o CMakeFiles/VisionPostProcess.dir/src/InferenceSlicer.cpp.s
 
-CMakeFiles/VisionPostProcess.dir/src/ONNXDetector_stub.cpp.o: CMakeFiles/VisionPostProcess.dir/flags.make
-CMakeFiles/VisionPostProcess.dir/src/ONNXDetector_stub.cpp.o: /Users/yuekuoming/code/VisionPostProcess/src/ONNXDetector_stub.cpp
-CMakeFiles/VisionPostProcess.dir/src/ONNXDetector_stub.cpp.o: CMakeFiles/VisionPostProcess.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/yuekuoming/code/VisionPostProcess/build2/CMakeFiles --progress-num=$(CMAKE_PROGRESS_12) "Building CXX object CMakeFiles/VisionPostProcess.dir/src/ONNXDetector_stub.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/VisionPostProcess.dir/src/ONNXDetector_stub.cpp.o -MF CMakeFiles/VisionPostProcess.dir/src/ONNXDetector_stub.cpp.o.d -o CMakeFiles/VisionPostProcess.dir/src/ONNXDetector_stub.cpp.o -c /Users/yuekuoming/code/VisionPostProcess/src/ONNXDetector_stub.cpp
+CMakeFiles/VisionPostProcess.dir/src/ONNXDetector.cpp.o: CMakeFiles/VisionPostProcess.dir/flags.make
+CMakeFiles/VisionPostProcess.dir/src/ONNXDetector.cpp.o: /Users/yuekuoming/code/VisionPostProcess/src/ONNXDetector.cpp
+CMakeFiles/VisionPostProcess.dir/src/ONNXDetector.cpp.o: CMakeFiles/VisionPostProcess.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/yuekuoming/code/VisionPostProcess/build2/CMakeFiles --progress-num=$(CMAKE_PROGRESS_12) "Building CXX object CMakeFiles/VisionPostProcess.dir/src/ONNXDetector.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/VisionPostProcess.dir/src/ONNXDetector.cpp.o -MF CMakeFiles/VisionPostProcess.dir/src/ONNXDetector.cpp.o.d -o CMakeFiles/VisionPostProcess.dir/src/ONNXDetector.cpp.o -c /Users/yuekuoming/code/VisionPostProcess/src/ONNXDetector.cpp
 
-CMakeFiles/VisionPostProcess.dir/src/ONNXDetector_stub.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/VisionPostProcess.dir/src/ONNXDetector_stub.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/yuekuoming/code/VisionPostProcess/src/ONNXDetector_stub.cpp > CMakeFiles/VisionPostProcess.dir/src/ONNXDetector_stub.cpp.i
+CMakeFiles/VisionPostProcess.dir/src/ONNXDetector.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/VisionPostProcess.dir/src/ONNXDetector.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/yuekuoming/code/VisionPostProcess/src/ONNXDetector.cpp > CMakeFiles/VisionPostProcess.dir/src/ONNXDetector.cpp.i
 
-CMakeFiles/VisionPostProcess.dir/src/ONNXDetector_stub.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/VisionPostProcess.dir/src/ONNXDetector_stub.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/yuekuoming/code/VisionPostProcess/src/ONNXDetector_stub.cpp -o CMakeFiles/VisionPostProcess.dir/src/ONNXDetector_stub.cpp.s
+CMakeFiles/VisionPostProcess.dir/src/ONNXDetector.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/VisionPostProcess.dir/src/ONNXDetector.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/yuekuoming/code/VisionPostProcess/src/ONNXDetector.cpp -o CMakeFiles/VisionPostProcess.dir/src/ONNXDetector.cpp.s
 
 CMakeFiles/VisionPostProcess.dir/src/Tracker.cpp.o: CMakeFiles/VisionPostProcess.dir/flags.make
 CMakeFiles/VisionPostProcess.dir/src/Tracker.cpp.o: /Users/yuekuoming/code/VisionPostProcess/src/Tracker.cpp
@@ -281,7 +281,7 @@ VisionPostProcess_OBJECTS = \
 "CMakeFiles/VisionPostProcess.dir/src/FPSMonitor.cpp.o" \
 "CMakeFiles/VisionPostProcess.dir/src/Geometry.cpp.o" \
 "CMakeFiles/VisionPostProcess.dir/src/InferenceSlicer.cpp.o" \
-"CMakeFiles/VisionPostProcess.dir/src/ONNXDetector_stub.cpp.o" \
+"CMakeFiles/VisionPostProcess.dir/src/ONNXDetector.cpp.o" \
 "CMakeFiles/VisionPostProcess.dir/src/Tracker.cpp.o" \
 "CMakeFiles/VisionPostProcess.dir/src/VideoProcessor.cpp.o"
 
@@ -299,7 +299,7 @@ libVisionPostProcess.dylib: CMakeFiles/VisionPostProcess.dir/src/DrawUtils.cpp.o
 libVisionPostProcess.dylib: CMakeFiles/VisionPostProcess.dir/src/FPSMonitor.cpp.o
 libVisionPostProcess.dylib: CMakeFiles/VisionPostProcess.dir/src/Geometry.cpp.o
 libVisionPostProcess.dylib: CMakeFiles/VisionPostProcess.dir/src/InferenceSlicer.cpp.o
-libVisionPostProcess.dylib: CMakeFiles/VisionPostProcess.dir/src/ONNXDetector_stub.cpp.o
+libVisionPostProcess.dylib: CMakeFiles/VisionPostProcess.dir/src/ONNXDetector.cpp.o
 libVisionPostProcess.dylib: CMakeFiles/VisionPostProcess.dir/src/Tracker.cpp.o
 libVisionPostProcess.dylib: CMakeFiles/VisionPostProcess.dir/src/VideoProcessor.cpp.o
 libVisionPostProcess.dylib: CMakeFiles/VisionPostProcess.dir/build.make
@@ -339,6 +339,7 @@ libVisionPostProcess.dylib: /opt/homebrew/opt/opencv/lib/libopencv_wechat_qrcode
 libVisionPostProcess.dylib: /opt/homebrew/opt/opencv/lib/libopencv_xfeatures2d.4.13.0.dylib
 libVisionPostProcess.dylib: /opt/homebrew/opt/opencv/lib/libopencv_xobjdetect.4.13.0.dylib
 libVisionPostProcess.dylib: /opt/homebrew/opt/opencv/lib/libopencv_xphoto.4.13.0.dylib
+libVisionPostProcess.dylib: _deps/onnxruntime-src/lib/libonnxruntime.dylib
 libVisionPostProcess.dylib: /opt/homebrew/opt/opencv/lib/libopencv_shape.4.13.0.dylib
 libVisionPostProcess.dylib: /opt/homebrew/opt/opencv/lib/libopencv_highgui.4.13.0.dylib
 libVisionPostProcess.dylib: /opt/homebrew/opt/opencv/lib/libopencv_datasets.4.13.0.dylib
