@@ -26,3 +26,5 @@ add_test([=[test_slicer]=] "/Users/yuekuoming/code/VisionPostProcess/build2/test
 set_tests_properties([=[test_slicer]=] PROPERTIES  _BACKTRACE_TRIPLES "/Users/yuekuoming/code/VisionPostProcess/tests/CMakeLists.txt;55;add_test;/Users/yuekuoming/code/VisionPostProcess/tests/CMakeLists.txt;0;")
 add_test([=[test_compact_mask]=] "/Users/yuekuoming/code/VisionPostProcess/build2/tests/test_compact_mask")
 set_tests_properties([=[test_compact_mask]=] PROPERTIES  _BACKTRACE_TRIPLES "/Users/yuekuoming/code/VisionPostProcess/tests/CMakeLists.txt;56;add_test;/Users/yuekuoming/code/VisionPostProcess/tests/CMakeLists.txt;0;")
+add_test([=[test_onnx]=] "/Users/yuekuoming/code/VisionPostProcess/build2/tests/test_onnx")
+set_tests_properties([=[test_onnx]=] PROPERTIES  _BACKTRACE_TRIPLES "/Users/yuekuoming/code/VisionPostProcess/tests/CMakeLists.txt;61;add_test;/Users/yuekuoming/code/VisionPostProcess/tests/CMakeLists.txt;0;")

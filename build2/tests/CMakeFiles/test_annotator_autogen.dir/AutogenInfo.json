@@ -3,14 +3,14 @@
 	"CMAKE_BINARY_DIR" : "/Users/yuekuoming/code/VisionPostProcess/build2",
 	"CMAKE_CURRENT_BINARY_DIR" : "/Users/yuekuoming/code/VisionPostProcess/build2/tests",
 	"CMAKE_CURRENT_SOURCE_DIR" : "/Users/yuekuoming/code/VisionPostProcess/tests",
-	"CMAKE_EXECUTABLE" : "/Applications/CMake.app/Contents/bin/cmake",
+	"CMAKE_EXECUTABLE" : "/opt/homebrew/bin/cmake",
 	"CMAKE_LIST_FILES" : 
 	[
 		"/Users/yuekuoming/code/VisionPostProcess/tests/CMakeLists.txt",
 		"/opt/homebrew/opt/opencv/lib/cmake/opencv4/OpenCVConfig-version.cmake",
 		"/opt/homebrew/opt/opencv/lib/cmake/opencv4/OpenCVConfig.cmake",
-		"/Applications/CMake.app/Contents/share/cmake-3.31/Modules/FindPackageHandleStandardArgs.cmake",
-		"/Applications/CMake.app/Contents/share/cmake-3.31/Modules/FindPackageMessage.cmake"
+		"/opt/homebrew/share/cmake/Modules/FindPackageHandleStandardArgs.cmake",
+		"/opt/homebrew/share/cmake/Modules/FindPackageMessage.cmake"
 	],
 	"CMAKE_SOURCE_DIR" : "/Users/yuekuoming/code/VisionPostProcess",
 	"CROSS_CONFIG" : false,
@@ -53,10 +53,10 @@
 	[
 		"/usr/bin/c++",
 		"-std=gnu++17",
+		"-w",
 		"-dM",
 		"-E",
-		"-c",
-		"/Applications/CMake.app/Contents/share/cmake-3.31/Modules/CMakeCXXCompilerABI.cpp"
+		"/opt/homebrew/share/cmake/Modules/CMakeCXXCompilerABI.cpp"
 	],
 	"MOC_PREDEFS_FILE" : "/Users/yuekuoming/code/VisionPostProcess/build2/tests/test_annotator_autogen/moc_predefs.h",
 	"MOC_RELAXED_MODE" : false,

@@ -24,6 +24,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/VisionPostProcess.dir/src/Geometry.cpp.o.d"
   "CMakeFiles/VisionPostProcess.dir/src/InferenceSlicer.cpp.o"
   "CMakeFiles/VisionPostProcess.dir/src/InferenceSlicer.cpp.o.d"
+  "CMakeFiles/VisionPostProcess.dir/src/ONNXDetector_stub.cpp.o"
+  "CMakeFiles/VisionPostProcess.dir/src/ONNXDetector_stub.cpp.o.d"
   "CMakeFiles/VisionPostProcess.dir/src/Tracker.cpp.o"
   "CMakeFiles/VisionPostProcess.dir/src/Tracker.cpp.o.d"
   "CMakeFiles/VisionPostProcess.dir/src/VideoProcessor.cpp.o"

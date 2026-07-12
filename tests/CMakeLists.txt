@@ -54,3 +54,8 @@ add_test(NAME test_fps_monitor COMMAND test_fps_monitor)
 add_test(NAME test_smoother COMMAND test_smoother)
 add_test(NAME test_slicer COMMAND test_slicer)
 add_test(NAME test_compact_mask COMMAND test_compact_mask)
+
+# ONNX检测器测试
+add_executable(test_onnx test_onnx.cpp)
+target_link_libraries(test_onnx VisionPostProcess)
+add_test(NAME test_onnx COMMAND test_onnx)

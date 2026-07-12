@@ -20,6 +20,7 @@
 #include <QPainter>
 #include <QStyleFactory>
 #include <QStyle>
+#include <QIcon>
 #include <QScrollBar>
 #include <QSizePolicy>
 #include <QFont>
@@ -30,6 +31,7 @@
 #include <QGraphicsOpacityEffect>
 #include <chrono>
 #include <cmath>
+#include <algorithm>
 #include <random>
 #include <QBuffer>
 #include <QTest>
@@ -66,7 +68,7 @@ static const char* kColorOKRow     = "#D1FAE5";    // OK行背景(浅绿)
 static const char* kColorNGRow     = "#FEE2E2";    // NG行背景(浅红)
 
 // 字体常量
-static const char* kFontBody  = "\"PingFang SC\", \"Microsoft YaHei\", \"Segoe UI\", -apple-system, sans-serif";
+static const char* kFontBody  = "\"Helvetica Neue\", \"Arial\"";
 static const char* kFontMono   = "\"Menlo\", \"SF Mono\", \"Courier New\", monospace";
 
 // 工业UI样式表
@@ -253,6 +255,9 @@ VisionInspector::VisionInspector(QWidget* parent)
 
     // 初始Status：黄色LED(Idle)
     updateLED(kColorWarning);
+
+    // 确保所有界面文字正确加载（Phase 3新增模块的i18n）
+    retranslateUI();
 }
 
 VisionInspector::~VisionInspector() {
@@ -267,17 +272,28 @@ void VisionInspector::setupUI() {
     toolbar->setMovable(false);
     toolbar->setIconSize(QSize(20, 20));
 
-    openImageBtn_ = new QPushButton(QString::fromUtf8("\xf0\x9f\x93\x82 ") + i18n.tr("toolbar.open_image"));
-    openVideoBtn_ = new QPushButton(QString::fromUtf8("\xf0\x9f\x8e\xac ") + i18n.tr("toolbar.open_video"));
-    startBtn_ = new QPushButton(QString::fromUtf8("\xe2\x96\xb6 ") + i18n.tr("toolbar.start"));
-    stopBtn_ = new QPushButton(QString::fromUtf8("\xe2\x8f\xb9 ") + i18n.tr("toolbar.stop"));
-    exportBtn_ = new QPushButton(QString::fromUtf8("\xf0\x9f\x92\xbe ") + i18n.tr("toolbar.export"));
-    emergencyStopBtn_ = new QPushButton(QString::fromUtf8("\xe2\x9b\x94 ") + i18n.tr("toolbar.estop"));
+    openImageBtn_ = new QPushButton(i18n.tr("toolbar.open_image"));
+    openVideoBtn_ = new QPushButton(i18n.tr("toolbar.open_video"));
+    startBtn_ = new QPushButton(i18n.tr("toolbar.start"));
+    stopBtn_ = new QPushButton(i18n.tr("toolbar.stop"));
+    exportBtn_ = new QPushButton(i18n.tr("toolbar.export"));
+    emergencyStopBtn_ = new QPushButton(i18n.tr("toolbar.estop"));
+
+    // 用Qt标准图标
+    auto* st = style();
+    openImageBtn_->setIcon(st->standardIcon(QStyle::SP_DialogOpenButton));
+    openVideoBtn_->setIcon(st->standardIcon(QStyle::SP_MediaPlay));
+    startBtn_->setIcon(st->standardIcon(QStyle::SP_MediaPlay));
+    stopBtn_->setIcon(st->standardIcon(QStyle::SP_MediaStop));
+    exportBtn_->setIcon(st->standardIcon(QStyle::SP_DialogSaveButton));
+    emergencyStopBtn_->setIcon(st->standardIcon(QStyle::SP_DialogCancelButton));
     emergencyStopBtn_->setObjectName("emergencyStopBtn");
 
     // Language switch button
     languageBtn_ = new QPushButton(i18n.tr("toolbar.language"));
     languageBtn_->setProperty("variant", "lang");
+    loadModelBtn_ = new QPushButton("Load Model");
+    loadModelBtn_->setProperty("variant", "secondary");
 
     stopBtn_->setEnabled(false);
 
@@ -291,6 +307,7 @@ void VisionInspector::setupUI() {
     toolbar->addWidget(exportBtn_);
     toolbar->addSeparator();
     toolbar->addWidget(languageBtn_);
+    toolbar->addWidget(loadModelBtn_);
 
     // 弹性间隔 - E-STOP按钮隔离在右侧
     QWidget* spacer = new QWidget();
@@ -523,6 +540,7 @@ void VisionInspector::setupUI() {
     connect(exportBtn_, &QPushButton::clicked, this, &VisionInspector::onExport);
     connect(emergencyStopBtn_, &QPushButton::clicked, this, &VisionInspector::onEmergencyStop);
     connect(languageBtn_, &QPushButton::clicked, this, &VisionInspector::onLanguageChanged);
+    connect(loadModelBtn_, &QPushButton::clicked, this, &VisionInspector::onLoadModel);
     connect(annotatorCombo_, QOverload<int>::of(&QComboBox::currentIndexChanged),
             this, &VisionInspector::onAnnotatorChanged);
     connect(modeCombo_, QOverload<int>::of(&QComboBox::currentIndexChanged),
@@ -555,12 +573,12 @@ void VisionInspector::retranslateUI() {
     setWindowTitle(i18n.tr("window.title"));
 
     // Toolbar buttons (with emoji prefixes)
-    openImageBtn_->setText(QString::fromUtf8("\xf0\x9f\x93\x82 ") + i18n.tr("toolbar.open_image"));
-    openVideoBtn_->setText(QString::fromUtf8("\xf0\x9f\x8e\xac ") + i18n.tr("toolbar.open_video"));
-    startBtn_->setText(QString::fromUtf8("\xe2\x96\xb6 ") + i18n.tr("toolbar.start"));
-    stopBtn_->setText(QString::fromUtf8("\xe2\x8f\xb9 ") + i18n.tr("toolbar.stop"));
-    exportBtn_->setText(QString::fromUtf8("\xf0\x9f\x92\xbe ") + i18n.tr("toolbar.export"));
-    emergencyStopBtn_->setText(QString::fromUtf8("\xe2\x9b\x94 ") + i18n.tr("toolbar.estop"));
+    openImageBtn_->setText(i18n.tr("toolbar.open_image"));
+    openVideoBtn_->setText(i18n.tr("toolbar.open_video"));
+    startBtn_->setText(i18n.tr("toolbar.start"));
+    stopBtn_->setText(i18n.tr("toolbar.stop"));
+    exportBtn_->setText(i18n.tr("toolbar.export"));
+    emergencyStopBtn_->setText(i18n.tr("toolbar.estop"));
     languageBtn_->setText(i18n.tr("toolbar.language"));
 
     // Left panel group boxes
@@ -700,25 +718,80 @@ void VisionInspector::displayImage(const cv::Mat& image) {
 
 Detections VisionInspector::generateMockDetections(const cv::Mat& frame) {
     Detections dets;
-    static std::mt19937 rng(42);
-    std::uniform_int_distribution<int> dx(50, std::max(51, frame.cols - 150));
-    std::uniform_int_distribution<int> dy(50, std::max(51, frame.rows - 150));
-    std::uniform_real_distribution<float> dconf(0.3f, 0.99f);
-    std::uniform_int_distribution<int> dsize(40, 100);
-    int n = 3 + rng() % 5;
-    for (int i = 0; i < n; ++i) {
-        Detection det;
-        int w = dsize(rng), h = dsize(rng);
-        det.bbox = cv::Rect(dx(rng), dy(rng), w, h);
-        det.confidence = dconf(rng);
-        det.class_id = rng() % 3;
-        switch (det.class_id) {
-            case 0: det.class_name = "defect"; break;
-            case 1: det.class_name = "scratch"; break;
-            case 2: det.class_name = "dent"; break;
+    if (frame.empty()) return dets;
+
+    // === 基于OpenCV的简单主体检测 ===
+    // 1. 转灰度 + 高斯模糊
+    cv::Mat gray, blurred;
+    cv::cvtColor(frame, gray, cv::COLOR_BGR2GRAY);
+    cv::GaussianBlur(gray, blurred, cv::Size(5, 5), 0);
+
+    // 2. Canny边缘检测
+    cv::Mat edges;
+    double med = 0;
+    // 计算中位数作为Canny阈值
+    std::vector<double> vals;
+    for (int r = 0; r < blurred.rows; r += 10) {
+        for (int c = 0; c < blurred.cols; c += 10) {
+            vals.push_back(blurred.at<uchar>(r, c));
         }
+    }
+    std::sort(vals.begin(), vals.end());
+    med = vals.empty() ? 128 : vals[vals.size() / 2];
+    double lower = std::max(0.0, 0.66 * med);
+    double upper = std::min(255.0, 1.33 * med);
+    cv::Canny(blurred, edges, lower, upper);
+
+    // 3. 膨胀（小核，避免连成一片）+ 找轮廓
+    cv::Mat kernel = cv::getStructuringElement(cv::MORPH_RECT, cv::Size(5, 5));
+    cv::dilate(edges, edges, kernel);
+    cv::morphologyEx(edges, edges, cv::MORPH_CLOSE, kernel);
+    
+    std::vector<std::vector<cv::Point>> contours;
+    cv::findContours(edges, contours, cv::RETR_EXTERNAL, cv::CHAIN_APPROX_SIMPLE);
+
+    // 4. 筛选：面积>图片5%的大轮廓作为检测目标
+    double imgArea = frame.cols * frame.rows;
+    double minArea = imgArea * 0.02;  // 至少占2%
+    double maxArea = imgArea * 0.60;  // 不超过60%（排除全图框）
+
+    for (const auto& contour : contours) {
+        double area = cv::contourArea(contour);
+        if (area < minArea || area > maxArea) continue;
+
+        cv::Rect bbox = cv::boundingRect(contour);
+        // 过滤太窄或太扁的框
+        float aspect = (float)bbox.width / std::max(1, bbox.height);
+        if (aspect < 0.2f || aspect > 5.0f) continue;
+
+        Detection det;
+        det.bbox = bbox;
+        det.confidence = std::min(0.99f, std::max(0.50f, (float)(area / imgArea)));
+        det.class_id = 0;
+        det.class_name = "object";
         dets.add(std::move(det));
     }
+
+    // 5. 如果没找到，用图像显著性（最大连通区域）兜底
+    if (dets.size() == 0) {
+        Detection fallback;
+        fallback.bbox = cv::Rect(
+            (int)(frame.cols * 0.1), (int)(frame.rows * 0.1),
+            (int)(frame.cols * 0.8), (int)(frame.rows * 0.8)
+        );
+        fallback.confidence = 0.70f;
+        fallback.class_id = 0;
+        fallback.class_name = "object";
+        dets.add(std::move(fallback));
+    }
+
+    // 限制最多5个框（按面积排序取最大的5个）
+    auto& items = const_cast<std::vector<Detection>&>(dets.items);
+    std::sort(items.begin(), items.end(), [](const Detection& a, const Detection& b) {
+        return a.area() > b.area();
+    });
+    if (items.size() > 5) items.resize(5);
+
     return dets;
 }
 
@@ -744,7 +817,7 @@ void VisionInspector::onOpenImage() {
         emergencyStopped_ = false;
 
         auto s = std::chrono::high_resolution_clock::now();
-        currentDetections_ = generateMockDetections(currentFrame_);
+        currentDetections_ = runDetection(currentFrame_);
         currentDetections_.clipToImage(currentFrame_.size());
         tracker_->update(currentDetections_);
         if (smootherCheck_->isChecked()) {
@@ -802,7 +875,7 @@ void VisionInspector::onOpenVideo() {
     videoCapture_ >> frame;
     if (!frame.empty()) {
         currentFrame_ = frame;
-        currentDetections_ = generateMockDetections(frame);
+        currentDetections_ = runDetection(frame);
         tracker_->update(currentDetections_);
         if (smootherCheck_->isChecked()) {
             currentDetections_ = smoother_.smooth(currentDetections_);
@@ -861,7 +934,7 @@ void VisionInspector::onNextFrame() {
 
     auto s = std::chrono::high_resolution_clock::now();
     currentFrame_ = frame;
-    currentDetections_ = generateMockDetections(frame);
+    currentDetections_ = runDetection(frame);
     currentDetections_.clipToImage(frame.size());
     tracker_->update(currentDetections_);
     if (smootherCheck_->isChecked()) {
@@ -1169,7 +1242,7 @@ void VisionInspector::loadTestImage(const QString& path) {
         emergencyStopped_ = false;
 
         auto s = std::chrono::high_resolution_clock::now();
-        currentDetections_ = generateMockDetections(currentFrame_);
+        currentDetections_ = runDetection(currentFrame_);
         currentDetections_.clipToImage(currentFrame_.size());
         tracker_->update(currentDetections_);
         if (smootherCheck_->isChecked()) {
@@ -1724,6 +1797,79 @@ void VisionInspector::runVisualTests(const QString& outputDir) {
     std::cout << "========================================\n";
 }
 
+// ============================================================================
+// ONNX Model Loading & Detection
+// ============================================================================
+
+void VisionInspector::onLoadModel() {
+    QString path = QFileDialog::getOpenFileName(this, "Load ONNX Model",
+        QString(), "ONNX Models (*.onnx)");
+    if (path.isEmpty()) return;
+
+    // 初始化检测器（如果还没有）
+    if (!onnxDetector_) {
+        onnxDetector_ = std::make_unique<ONNXDetector>();
+    }
+
+    if (onnxDetector_->load(path.toStdString())) {
+        modelPath_ = path;
+        QFileInfo fi(path);
+        statusBar_->showMessage(
+            QString("Model loaded: %1 (%2x%3, %4 classes)")
+                .arg(fi.fileName())
+                .arg(onnxDetector_->getInputWidth())
+                .arg(onnxDetector_->getInputHeight())
+                .arg(onnxDetector_->getClassNames().size()), 5000);
+        updateLED(kColorOK);
+
+        // 如果已有图片，立即重新检测
+        if (!currentFrame_.empty()) {
+            auto s = std::chrono::high_resolution_clock::now();
+            currentDetections_ = runDetection(currentFrame_);
+            currentDetections_.clipToImage(currentFrame_.size());
+            tracker_->update(currentDetections_);
+            if (smootherCheck_->isChecked()) {
+                currentDetections_ = smoother_.smooth(currentDetections_);
+            }
+            annotatedFrame_ = annotators_[currentAnnotatorIdx_]->annotate(currentFrame_, currentDetections_);
+            auto e = std::chrono::high_resolution_clock::now();
+            totalProcessTime_ = std::chrono::duration<double, std::milli>(e - s).count();
+
+            displayImage(annotatedFrame_);
+            updateResultsTable();
+            updateStats();
+            statusDetectLabel_->setText(TR("status.detections_format").arg(currentDetections_.size()));
+            statusTimeLabel_->setText(TR("status.time_format").arg(totalProcessTime_, 0, 'f', 1));
+        }
+    } else {
+        QMessageBox::warning(this, TR("dialog.error"),
+            QString("Failed to load ONNX model: %1").arg(path));
+        updateLED(kColorNG);
+    }
+}
+
+Detections VisionInspector::runDetection(const cv::Mat& frame) {
+    // 如果有ONNX模型，用真实推理
+    if (onnxDetector_ && onnxDetector_->isLoaded()) {
+        return onnxDetector_->detect(frame, 0.5f, 0.45f);
+    }
+    // 否则fallback到OpenCV边缘检测
+    return generateMockDetections(frame);
+}
+
+
+bool VisionInspector::loadModelFromCli(const QString& path) {
+    if (!onnxDetector_) {
+        onnxDetector_ = std::make_unique<ONNXDetector>();
+    }
+    if (onnxDetector_->load(path.toStdString())) {
+        modelPath_ = path;
+        return true;
+    }
+    return false;
+}
+
+
 #include <cstdlib>
 
 int main(int argc, char* argv[]) {
@@ -1736,21 +1882,32 @@ int main(int argc, char* argv[]) {
 
     // 设置默认字体
     QFont defaultFont;
-    defaultFont.setFamilies({"-apple-system", "Segoe UI", "Helvetica Neue", "Arial"});
+    defaultFont.setFamilies({"Helvetica Neue", "Arial"});;
     defaultFont.setPointSize(14);
     QApplication::setFont(defaultFont);
 
-    // Check for --visual-test flag
+    // Check for --visual-test flag and --model argument
     bool visualTestMode = false;
+    QString modelPath;
     for (int i = 1; i < argc; ++i) {
         if (QString(argv[i]) == "--visual-test") {
             visualTestMode = true;
-            break;
+        } else if (QString(argv[i]) == "--model" && i + 1 < argc) {
+            modelPath = QString::fromLocal8Bit(argv[++i]);
         }
     }
 
     VisionInspector window;
     window.show();
+
+    // Load ONNX model if specified via --model
+    if (!modelPath.isEmpty()) {
+        if (window.loadModelFromCli(modelPath)) {
+            qDebug() << "Model loaded from CLI:" << modelPath;
+        } else {
+            qDebug() << "Failed to load model from CLI:" << modelPath;
+        }
+    }
 
     if (visualTestMode) {
         // Wait for window to be exposed

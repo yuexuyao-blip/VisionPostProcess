@@ -10,12 +10,15 @@
 #include <QStatusBar>
 #include <QTimer>
 #include <QListWidget>
+#include "ONNXDetector.h"
 #include <QScrollArea>
 #include <QProgressBar>
 #include <QGroupBox>
 #include <QFile>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QStringList>
+#include <QCoreApplication>
 #include <opencv2/opencv.hpp>
 #include "Detection.h"
 #include "Annotator.h"
@@ -42,16 +45,21 @@ public:
     }
 
     void load(const QString& langCode) {
-        // Try filesystem path first (i18n/ relative to working dir),
-        // then try Qt resource path (:/i18n/)
-        QString fsPath = QString("i18n/%1.json").arg(langCode);
-        QFile f(fsPath);
-        if (!f.open(QIODevice::ReadOnly)) {
-            f.setFileName(QString(":/i18n/%1.json").arg(langCode));
-            if (!f.open(QIODevice::ReadOnly)) {
-                VPP_LOG_WARN("Cannot load i18n file: " + langCode.toStdString());
-                return;
-            }
+        // 按优先级尝试多个路径（相对于可执行文件 → 相对于cwd → Qt资源）
+        QStringList candidates = {
+            QCoreApplication::applicationDirPath() + "/i18n/" + langCode + ".json",
+            QString("i18n/%1.json").arg(langCode),
+            QString(":/i18n/%1.json").arg(langCode),
+        };
+        QFile f;
+        bool loaded = false;
+        for (const auto& path : candidates) {
+            f.setFileName(path);
+            if (f.open(QIODevice::ReadOnly)) { loaded = true; break; }
+        }
+        if (!loaded) {
+            VPP_LOG_WARN("Cannot load i18n file: " + langCode.toStdString());
+            return;
         }
         auto doc = QJsonDocument::fromJson(f.readAll());
         strings_ = doc.object();
@@ -84,6 +92,7 @@ public:
     // For UI testing - exposes internals without changing behavior
     void runVisualTests(const QString& outputDir);
     void loadTestImage(const QString& path);  // Programmatic load, no dialog
+    bool loadModelFromCli(const QString& path);  // CLI model loading
 
 private slots:
     void onOpenImage();
@@ -98,6 +107,7 @@ private slots:
     void onEmergencyStop();
     void onLanguageChanged();
     void onTrackerChanged(int index);
+    void onLoadModel();
 
 protected:
     void mousePressEvent(QMouseEvent* event) override;
@@ -203,4 +213,10 @@ private:
     void updateLED(const QString& color);
     void retranslateUI();  // 运行时切换语言后重新设置所有界面文字
     Detections generateMockDetections(const cv::Mat& frame);
+    
+    // ONNX检测
+    std::unique_ptr<ONNXDetector> onnxDetector_;
+    QString modelPath_;
+    QPushButton* loadModelBtn_;     // 加载ONNX模型按钮
+    Detections runDetection(const cv::Mat& frame);
 };

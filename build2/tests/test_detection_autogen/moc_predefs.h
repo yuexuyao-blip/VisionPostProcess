@@ -1,3 +1,4 @@
+#define ARCHITECTURE_ID "arm64"
 #define SIZEOF_DPTR (sizeof(void*))
 #define _LP64 1
 #define __AARCH64EL__ 1

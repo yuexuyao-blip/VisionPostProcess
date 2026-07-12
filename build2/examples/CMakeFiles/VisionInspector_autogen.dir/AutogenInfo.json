@@ -3,7 +3,7 @@
 	"CMAKE_BINARY_DIR" : "/Users/yuekuoming/code/VisionPostProcess/build2",
 	"CMAKE_CURRENT_BINARY_DIR" : "/Users/yuekuoming/code/VisionPostProcess/build2/examples",
 	"CMAKE_CURRENT_SOURCE_DIR" : "/Users/yuekuoming/code/VisionPostProcess/examples",
-	"CMAKE_EXECUTABLE" : "/Applications/CMake.app/Contents/bin/cmake",
+	"CMAKE_EXECUTABLE" : "/opt/homebrew/bin/cmake",
 	"CMAKE_LIST_FILES" : [ "/Users/yuekuoming/code/VisionPostProcess/examples/CMakeLists.txt" ],
 	"CMAKE_SOURCE_DIR" : "/Users/yuekuoming/code/VisionPostProcess",
 	"CROSS_CONFIG" : false,
@@ -73,10 +73,10 @@
 	[
 		"/usr/bin/c++",
 		"-std=gnu++17",
+		"-w",
 		"-dM",
 		"-E",
-		"-c",
-		"/Applications/CMake.app/Contents/share/cmake-3.31/Modules/CMakeCXXCompilerABI.cpp"
+		"/opt/homebrew/share/cmake/Modules/CMakeCXXCompilerABI.cpp"
 	],
 	"MOC_PREDEFS_FILE" : "/Users/yuekuoming/code/VisionPostProcess/build2/examples/VisionInspector_autogen/moc_predefs.h",
 	"MOC_RELAXED_MODE" : false,

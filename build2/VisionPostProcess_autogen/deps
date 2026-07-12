@@ -1,46 +1,7 @@
 VisionPostProcess_autogen/timestamp: \
-	/Applications/CMake.app/Contents/share/cmake-3.31/Modules/CMakeCXXInformation.cmake \
-	/Applications/CMake.app/Contents/share/cmake-3.31/Modules/CMakeCheckCompilerFlagCommonPatterns.cmake \
-	/Applications/CMake.app/Contents/share/cmake-3.31/Modules/CMakeCommonLanguageInclude.cmake \
-	/Applications/CMake.app/Contents/share/cmake-3.31/Modules/CMakeFindDependencyMacro.cmake \
-	/Applications/CMake.app/Contents/share/cmake-3.31/Modules/CMakeGenericSystem.cmake \
-	/Applications/CMake.app/Contents/share/cmake-3.31/Modules/CMakeInitializeConfigs.cmake \
-	/Applications/CMake.app/Contents/share/cmake-3.31/Modules/CMakeLanguageInformation.cmake \
-	/Applications/CMake.app/Contents/share/cmake-3.31/Modules/CMakeSystemSpecificInformation.cmake \
-	/Applications/CMake.app/Contents/share/cmake-3.31/Modules/CMakeSystemSpecificInitialize.cmake \
-	/Applications/CMake.app/Contents/share/cmake-3.31/Modules/CheckCXXCompilerFlag.cmake \
-	/Applications/CMake.app/Contents/share/cmake-3.31/Modules/CheckCXXSourceCompiles.cmake \
-	/Applications/CMake.app/Contents/share/cmake-3.31/Modules/CheckIncludeFileCXX.cmake \
-	/Applications/CMake.app/Contents/share/cmake-3.31/Modules/CheckLibraryExists.cmake \
-	/Applications/CMake.app/Contents/share/cmake-3.31/Modules/Compiler/AppleClang-CXX.cmake \
-	/Applications/CMake.app/Contents/share/cmake-3.31/Modules/Compiler/CMakeCommonCompilerMacros.cmake \
-	/Applications/CMake.app/Contents/share/cmake-3.31/Modules/Compiler/Clang.cmake \
-	/Applications/CMake.app/Contents/share/cmake-3.31/Modules/Compiler/GNU.cmake \
-	/Applications/CMake.app/Contents/share/cmake-3.31/Modules/FindOpenGL.cmake \
-	/Applications/CMake.app/Contents/share/cmake-3.31/Modules/FindPackageHandleStandardArgs.cmake \
-	/Applications/CMake.app/Contents/share/cmake-3.31/Modules/FindPackageMessage.cmake \
-	/Applications/CMake.app/Contents/share/cmake-3.31/Modules/FindThreads.cmake \
-	/Applications/CMake.app/Contents/share/cmake-3.31/Modules/FindVulkan.cmake \
-	/Applications/CMake.app/Contents/share/cmake-3.31/Modules/GNUInstallDirs.cmake \
-	/Applications/CMake.app/Contents/share/cmake-3.31/Modules/Internal/CMakeCXXLinkerInformation.cmake \
-	/Applications/CMake.app/Contents/share/cmake-3.31/Modules/Internal/CMakeCommonLinkerInformation.cmake \
-	/Applications/CMake.app/Contents/share/cmake-3.31/Modules/Internal/CheckCompilerFlag.cmake \
-	/Applications/CMake.app/Contents/share/cmake-3.31/Modules/Internal/CheckFlagCommonConfig.cmake \
-	/Applications/CMake.app/Contents/share/cmake-3.31/Modules/Internal/CheckSourceCompiles.cmake \
-	/Applications/CMake.app/Contents/share/cmake-3.31/Modules/Linker/AppleClang-CXX.cmake \
-	/Applications/CMake.app/Contents/share/cmake-3.31/Modules/Linker/AppleClang.cmake \
-	/Applications/CMake.app/Contents/share/cmake-3.31/Modules/MacroAddFileDependencies.cmake \
-	/Applications/CMake.app/Contents/share/cmake-3.31/Modules/Platform/Apple-AppleClang-CXX.cmake \
-	/Applications/CMake.app/Contents/share/cmake-3.31/Modules/Platform/Apple-Clang-CXX.cmake \
-	/Applications/CMake.app/Contents/share/cmake-3.31/Modules/Platform/Apple-Clang.cmake \
-	/Applications/CMake.app/Contents/share/cmake-3.31/Modules/Platform/Darwin-Initialize.cmake \
-	/Applications/CMake.app/Contents/share/cmake-3.31/Modules/Platform/Darwin.cmake \
-	/Applications/CMake.app/Contents/share/cmake-3.31/Modules/Platform/Linker/Apple-AppleClang-CXX.cmake \
-	/Applications/CMake.app/Contents/share/cmake-3.31/Modules/Platform/Linker/Apple-AppleClang.cmake \
-	/Applications/CMake.app/Contents/share/cmake-3.31/Modules/Platform/UnixPaths.cmake \
 	/Users/yuekuoming/code/VisionPostProcess/CMakeLists.txt \
-	/Users/yuekuoming/code/VisionPostProcess/build2/CMakeFiles/3.31.0/CMakeCXXCompiler.cmake \
-	/Users/yuekuoming/code/VisionPostProcess/build2/CMakeFiles/3.31.0/CMakeSystem.cmake \
+	/Users/yuekuoming/code/VisionPostProcess/build2/CMakeFiles/4.3.3/CMakeCXXCompiler.cmake \
+	/Users/yuekuoming/code/VisionPostProcess/build2/CMakeFiles/4.3.3/CMakeSystem.cmake \
 	/Users/yuekuoming/code/VisionPostProcess/src/Annotator.cpp \
 	/Users/yuekuoming/code/VisionPostProcess/src/CompactMask.cpp \
 	/Users/yuekuoming/code/VisionPostProcess/src/Counter.cpp \
@@ -51,6 +12,7 @@ VisionPostProcess_autogen/timestamp: \
 	/Users/yuekuoming/code/VisionPostProcess/src/FPSMonitor.cpp \
 	/Users/yuekuoming/code/VisionPostProcess/src/Geometry.cpp \
 	/Users/yuekuoming/code/VisionPostProcess/src/InferenceSlicer.cpp \
+	/Users/yuekuoming/code/VisionPostProcess/src/ONNXDetector_stub.cpp \
 	/Users/yuekuoming/code/VisionPostProcess/src/Tracker.cpp \
 	/Users/yuekuoming/code/VisionPostProcess/src/VideoProcessor.cpp \
 	/opt/homebrew/Cellar/qt/6.7.3/lib/cmake/Qt6/FindWrapAtomic.cmake \
@@ -272,4 +234,43 @@ VisionPostProcess_autogen/timestamp: \
 	/opt/homebrew/opt/qt/lib/cmake/Qt6WidgetsTools/Qt6WidgetsToolsTargets-release.cmake \
 	/opt/homebrew/opt/qt/lib/cmake/Qt6WidgetsTools/Qt6WidgetsToolsTargets.cmake \
 	/opt/homebrew/opt/qt/lib/cmake/Qt6WidgetsTools/Qt6WidgetsToolsVersionlessTargets.cmake \
-	/Applications/CMake.app/Contents/bin/cmake
+	/opt/homebrew/share/cmake/Modules/CMakeCXXInformation.cmake \
+	/opt/homebrew/share/cmake/Modules/CMakeCheckCompilerFlagCommonPatterns.cmake \
+	/opt/homebrew/share/cmake/Modules/CMakeCommonLanguageInclude.cmake \
+	/opt/homebrew/share/cmake/Modules/CMakeFindDependencyMacro.cmake \
+	/opt/homebrew/share/cmake/Modules/CMakeGenericSystem.cmake \
+	/opt/homebrew/share/cmake/Modules/CMakeInitializeConfigs.cmake \
+	/opt/homebrew/share/cmake/Modules/CMakeLanguageInformation.cmake \
+	/opt/homebrew/share/cmake/Modules/CMakeSystemSpecificInformation.cmake \
+	/opt/homebrew/share/cmake/Modules/CMakeSystemSpecificInitialize.cmake \
+	/opt/homebrew/share/cmake/Modules/CheckCXXCompilerFlag.cmake \
+	/opt/homebrew/share/cmake/Modules/CheckCXXSourceCompiles.cmake \
+	/opt/homebrew/share/cmake/Modules/CheckIncludeFileCXX.cmake \
+	/opt/homebrew/share/cmake/Modules/CheckLibraryExists.cmake \
+	/opt/homebrew/share/cmake/Modules/Compiler/AppleClang-CXX.cmake \
+	/opt/homebrew/share/cmake/Modules/Compiler/CMakeCommonCompilerMacros.cmake \
+	/opt/homebrew/share/cmake/Modules/Compiler/Clang.cmake \
+	/opt/homebrew/share/cmake/Modules/Compiler/GNU.cmake \
+	/opt/homebrew/share/cmake/Modules/FindOpenGL.cmake \
+	/opt/homebrew/share/cmake/Modules/FindPackageHandleStandardArgs.cmake \
+	/opt/homebrew/share/cmake/Modules/FindPackageMessage.cmake \
+	/opt/homebrew/share/cmake/Modules/FindThreads.cmake \
+	/opt/homebrew/share/cmake/Modules/FindVulkan.cmake \
+	/opt/homebrew/share/cmake/Modules/GNUInstallDirs.cmake \
+	/opt/homebrew/share/cmake/Modules/Internal/CMakeCXXLinkerInformation.cmake \
+	/opt/homebrew/share/cmake/Modules/Internal/CMakeCommonLinkerInformation.cmake \
+	/opt/homebrew/share/cmake/Modules/Internal/CheckCompilerFlag.cmake \
+	/opt/homebrew/share/cmake/Modules/Internal/CheckFlagCommonConfig.cmake \
+	/opt/homebrew/share/cmake/Modules/Internal/CheckSourceCompiles.cmake \
+	/opt/homebrew/share/cmake/Modules/Linker/AppleClang-CXX.cmake \
+	/opt/homebrew/share/cmake/Modules/Linker/AppleClang.cmake \
+	/opt/homebrew/share/cmake/Modules/MacroAddFileDependencies.cmake \
+	/opt/homebrew/share/cmake/Modules/Platform/Apple-AppleClang-CXX.cmake \
+	/opt/homebrew/share/cmake/Modules/Platform/Apple-Clang-CXX.cmake \
+	/opt/homebrew/share/cmake/Modules/Platform/Apple-Clang.cmake \
+	/opt/homebrew/share/cmake/Modules/Platform/Darwin-Initialize.cmake \
+	/opt/homebrew/share/cmake/Modules/Platform/Darwin.cmake \
+	/opt/homebrew/share/cmake/Modules/Platform/Linker/Apple-AppleClang-CXX.cmake \
+	/opt/homebrew/share/cmake/Modules/Platform/Linker/Apple-AppleClang.cmake \
+	/opt/homebrew/share/cmake/Modules/Platform/UnixPaths.cmake \
+	/opt/homebrew/bin/cmake

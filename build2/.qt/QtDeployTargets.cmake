@@ -24,5 +24,7 @@ set(__QT_DEPLOY_TARGET_test_compact_mask_FILE /Users/yuekuoming/code/VisionPostP
 set(__QT_DEPLOY_TARGET_test_compact_mask_TYPE EXECUTABLE)
 set(__QT_DEPLOY_TARGET_benchmark_FILE /Users/yuekuoming/code/VisionPostProcess/build2/tests/benchmark)
 set(__QT_DEPLOY_TARGET_benchmark_TYPE EXECUTABLE)
+set(__QT_DEPLOY_TARGET_test_onnx_FILE /Users/yuekuoming/code/VisionPostProcess/build2/tests/test_onnx)
+set(__QT_DEPLOY_TARGET_test_onnx_TYPE EXECUTABLE)
 set(__QT_DEPLOY_TARGET_VisionPostProcess_FILE /Users/yuekuoming/code/VisionPostProcess/build2/libVisionPostProcess.dylib)
 set(__QT_DEPLOY_TARGET_VisionPostProcess_TYPE SHARED_LIBRARY)
